@@ -8,7 +8,7 @@
     <title>Jiashu Yang | Personal Homepage</title>
     <link rel="icon" href="images/favicon.ico?v=poplar1" sizes="16x16 32x32 48x48" type="image/x-icon">
     <link rel="icon" href="images/favicon.svg?v=poplar1" sizes="any" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=elastic2">
+    <link rel="stylesheet" href="css/style.css?v=journey3">
     <script src="js/main.js?v=elastic2" defer></script>
 </head>
 <body>
@@ -19,6 +19,7 @@
             <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
             <nav id="site-nav" class="site-nav" aria-label="Main navigation">
                 <a href="#about">About</a>
+                <a href="#research-journey">Research</a>
                 <a href="#experience">Experience</a>
                 <a href="#publications">Publications</a>
                 <a href="#projects">Projects</a>
@@ -34,7 +35,7 @@
                 <div class="name-line"><h1 id="intro-name">Jiashu Yang</h1>
                     <figure class="profile"><img src="images/jiashu-portrait-softened.png" alt="Illustrated portrait of Jiashu Yang" width="88" height="104"><figcaption><span class="chinese-name" lang="zh">杨佳澍</span><span class="profile-location"><img src="images/icons/location.svg" alt="" width="13" height="13"><span>Beijing, China</span></span></figcaption></figure>
                 </div>
-                <p class="intro-lead">I work on <strong>open-world visual understanding</strong> and <strong>large-scale foundation models</strong> that connect language, vision, and action.</p>
+                <p class="intro-lead">I study <strong>open-world perception</strong>. My current work focuses on <strong>world models</strong> and <strong>vision-language-action (VLA) systems</strong>.</p>
                 <div class="social-links" aria-label="Social profiles">
                     <a href="https://github.com/Yang-Jiashu" target="_blank" rel="noopener noreferrer"><img src="images/icons/github.svg" alt="" width="18" height="18">GitHub</a>
                     <a href="https://scholar.google.com/citations?user=BRXghWcAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="images/icons/scholar.svg" alt="" width="18" height="18">Google Scholar</a>
@@ -45,6 +46,12 @@
                 </div>
 
             </div>
+            <div class="intro-background">
+                <p>In 2023, I took on the problem of seeing fine details at a distance. <em>If a robot can spot a sign across the street, what would it take to read it?</em></p>
+                <p>I explored open-world object detection, then scene text detection and document understanding. The small models I tried often missed key details, so in 2024 I began studying large language models alongside my work on perception.</p>
+                <p>In <a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer">AutoThinkRAG</a>, a vision-language model finds evidence on a page and a language model reasons about it. What if the camera missed the detail in the first place? With <a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer">EyeVLA</a>, a robot can follow a request by turning its camera and zooming in for a closer look.</p>
+                <p class="research-credits">I work with <a href="https://zhao-yian.github.io/" target="_blank" rel="noopener noreferrer">Yian Zhao</a> and <a href="https://www.falcary.com/" target="_blank" rel="noopener noreferrer">Chaoran Feng</a> on computer vision and with <a href="https://www.linkedin.com/in/chengxx/" target="_blank" rel="noopener noreferrer">Xuxin Cheng</a> on language models. I lead <a href="https://wenyuan-ge.github.io/" target="_blank" rel="noopener noreferrer">Wenyuan Pavilion</a>, an open-source community building models for Chinese history and literature.</p>
+            </div>
             <aside class="research-panel" aria-label="Explore my research">
                 <div class="research-topline"><span>Three ways into my work</span><span class="research-plate-number" aria-hidden="true">FIG. <span id="research-number">02</span></span></div>
                 <div class="research-tabs" role="tablist" aria-label="Research directions">
@@ -54,7 +61,7 @@
                 </div>
                 <div class="research-view" role="tabpanel" id="panel-knowledge" aria-labelledby="tab-knowledge" tabindex="0" hidden>
                     <a class="research-artwork" href="images/research-knowledge.svg?v=elastic2" data-artwork aria-label="Enlarge the Knowledge illustration" aria-haspopup="dialog" aria-controls="research-art-modal"><img class="research-drawing" src="images/research-knowledge.svg?v=elastic2" alt="An original engraved folio opening into a structured constellation of ideas" width="520" height="330"></a>
-                    <div class="research-caption"><h2>Knowledge into structure.</h2><p>Document intelligence, retrieval, and language models for Chinese culture.</p><div class="research-links"><a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer">Document Intelligence Survey <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer">Kongzi <span aria-hidden="true">↗</span></a></div></div>
+                    <div class="research-caption"><h2>Knowledge into structure.</h2><p>Document intelligence, retrieval, and language models for Chinese culture.</p><div class="research-links"><a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer">AutoThinkRAG <span aria-hidden="true">↗</span></a><a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer">Document Intelligence Survey <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer">Kongzi <span aria-hidden="true">↗</span></a></div></div>
                 </div>
                 <div class="research-view" role="tabpanel" id="panel-worlds" aria-labelledby="tab-worlds" tabindex="0">
                     <a class="research-artwork" href="images/research-worlds.svg?v=elastic2" data-artwork aria-label="Enlarge the Worlds illustration" aria-haspopup="dialog" aria-controls="research-art-modal"><img class="research-drawing" src="images/research-worlds.svg?v=elastic2" alt="An original contour landscape and spatial samples connected to a camera viewpoint" width="520" height="330"></a>
@@ -66,12 +73,19 @@
                 </div>
                 <p class="research-invitation"><span class="research-small-rule" aria-hidden="true"></span> Choose a direction to explore.</p>
             </aside>
-            <div class="intro-background">
-                <p>My current focus is world models and vision-language-action (VLA), with an emphasis on practical, deployable intelligence.</p>
-                <p>I lead <a href="https://wenyuan-ge.github.io/" target="_blank" rel="noopener noreferrer">Wenyuan Pavilion</a>, an open-source community dedicated to Chinese-culture-centered language models.</p>
-                <p>I have pursued computer vision research with <a href="https://zhao-yian.github.io/" target="_blank" rel="noopener noreferrer">Yian Zhao</a> and <a href="https://www.falcary.com/" target="_blank" rel="noopener noreferrer">Chaoran Feng</a> since 2023, and explored LLMs with <a href="https://www.linkedin.com/in/chengxx/" target="_blank" rel="noopener noreferrer">Xuxin Cheng</a> since 2024.</p>
+        </section>
 
+        <section class="journey" id="research-journey" aria-labelledby="journey-heading">
+            <div class="journey-heading">
+                <h2 id="journey-heading">Research journey</h2>
+                <a href="images/research-journey.svg" target="_blank" rel="noopener noreferrer">Full size
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M5 2h9v9"/></svg>
+                </a>
             </div>
+            <picture>
+                <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg" width="360" height="835">
+                <img src="images/research-journey.svg" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my work on World Models and VLA.">
+            </picture>
         </section>
 
         <section class="content-section" id="experience" aria-labelledby="experience-heading">

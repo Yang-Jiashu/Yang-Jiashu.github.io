@@ -39,15 +39,17 @@ strong { font-weight: 600; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "identity research" "background research"; column-gap: 78px; row-gap: 0; padding: 63px 0 62px; align-items: start; }
 .intro-copy { grid-area: identity; }
 .intro-background { grid-area: background; padding-top: 23px; }
-.intro-background > p { font-size: 17px; line-height: 1.85; color: #657061; }
+.intro-background > p { font-size: 17px; line-height: 1.7; text-wrap: pretty; color: #657061; }
 .intro-background > p + p { margin-top: 15px; }
 .intro-background > p a { color: var(--ink); border-bottom: 1px solid #bbc4b6; }
+.intro-background em { font-family: var(--serif); font-size: 1.16em; line-height: 1.4; color: var(--ink); }
+.intro-background > .research-credits { font-size: 15px; line-height: 1.65; padding-top: 14px; border-top: 1px solid var(--line); }
 .intro-eyebrow { color: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: .015em; margin-bottom: 23px; }
 .name-line { margin-bottom: 22px; }
 h1 { font-family: var(--serif); font-size: clamp(64px, 6.1vw, 88px); line-height: 1.02; font-weight: 400; letter-spacing: -4.2px; white-space: nowrap; }
 .name-period { color: var(--lead); }
 .chinese-name { display: block; font-family: "Songti SC", "Noto Serif CJK SC", serif; font-size: 23px; color: #6a7568; font-weight: 400; letter-spacing: .25em; margin-top: 17px; }
-.intro-copy > .intro-lead { font-family: var(--serif); font-size: 23px; line-height: 1.65; color: #3f5146; }
+.intro-copy > .intro-lead { text-wrap: balance; font-family: var(--serif); font-size: 23px; line-height: 1.65; color: #3f5146; }
 .intro-lead strong { font-weight: 600; }
 .intro-copy > p:not(.intro-eyebrow):not(.intro-lead) { font-size: 17px; line-height: 1.85; color: #657061; }
 .intro-copy > p + p { margin-top: 15px; }
@@ -80,9 +82,17 @@ h1 { font-family: var(--serif); font-size: clamp(64px, 6.1vw, 88px); line-height
 .research-caption p { color: #747b6d; font-size: 15px; line-height: 1.7; margin-top: 6px; }
 .research-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 14px; }
 .research-links a { color: var(--ink); }
-.research-links a span { color: var(--lead); padding-left: 3px; }
+.research-links a span { display: inline-block; width: .65em; height: .65em; margin-left: 3px; position: relative; color: var(--lead); text-indent: -999em; overflow: hidden; }
+.research-links a span::before, .research-links a span::after { content: ""; position: absolute; right: 0; top: 0; }
+.research-links a span::before { width: 70%; height: 70%; border-top: 1px solid; border-right: 1px solid; }
+.research-links a span::after { width: 130%; border-top: 1px solid; transform-origin: right center; transform: rotate(-45deg); }
 .research-invitation { display: flex; align-items: center; gap: 9px; font-family: var(--mono); color: #8a9081; font-size: 12px; margin-top: 19px; }
 .research-small-rule { width: 23px; height: 1px; background: var(--lead); }
+.journey { border-top: 1px solid var(--line); padding: 41px 0 33px; }
+.journey-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
+.journey-heading a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
+.journey-heading svg { color: var(--lead); }
+.journey img { display: block; width: 100%; height: auto; margin-inline: auto; }
 .content-section { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 62px; padding: 55px 0; border-top: 1px solid var(--line); }
 .section-index { display: block; font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--lead); margin-bottom: 15px; }
 h2 { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 400; letter-spacing: -1.15px; }
@@ -190,6 +200,7 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .social-links { gap: 4px 16px; }
 }
 @media (max-width: 960px) {
+    .journey img { max-width: 450px; }
     .header-inner { height: 70px; }
     .menu-toggle { display: grid; align-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; border: 0; background: none; }
     .menu-toggle span { display: block; height: 1.5px; background: var(--ink); width: 22px; }
@@ -222,6 +233,10 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .date br { display: block; }
 }
 @media (max-width: 700px) {
+    .journey { padding: 30px 0 24px; }
+    .journey-heading { margin-bottom: 20px; }
+    .journey-heading h2 { font-size: clamp(25px, 7.5vw, 31px); }
+    .journey-heading a { font-size: 14px; gap: 5px; }
     html { scroll-padding-top: 88px; }
     body { font-size: 17px; }
     .page-width { width: calc(100% - 40px); }
@@ -229,7 +244,7 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .wordmark { font-size: 17px; gap: 8px; }
     .wordmark > img { width: 23px; height: 23px; }
     .site-nav { top: 62px; padding-inline: 20px; }
-    .intro { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "identity" "research" "background"; gap: 0; padding: 38px 0 35px; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "identity" "background" "research"; gap: 0; padding: 38px 0 35px; }
     .intro-eyebrow { font-size: 12px; min-height: 0; margin-bottom: 20px; }
     h1 { font-size: clamp(49px, 12.5vw, 76px); line-height: 1.05; letter-spacing: -2.8px; }
     .chinese-name { font-size: 20px; margin-top: 14px; }
