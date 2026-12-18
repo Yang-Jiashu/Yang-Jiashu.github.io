@@ -1,4 +1,4 @@
-"""Render the same research map for wide and narrow viewports. Uses only Python 3."""
+"""Generate the two SVGs and their accessible homepage links. Uses only Python 3."""
 from html import escape
 from math import exp, sin, cos
 from pathlib import Path
@@ -19,6 +19,62 @@ ROUTES = [
         ('agent', ('AI agents',), 'Table QA'),
     ]),
 ]
+
+# Each node opens its primary source. The preview can link to additional work.
+EYE = 'https://arxiv.org/pdf/2511.15279'
+SURVEY = 'https://yang-jiashu.github.io/document-intelligence-survey/'
+WORKS = {
+    'street': (
+        '2023 · Starting question', 'Seeing details from afar',
+        'Can a robot read a label across a room without moving closer? This question motivated our work on a camera that can turn and zoom.',
+        ('EyeVLA · p. 2', EYE + '#page=2')),
+    'objects': (
+        'Open-world object detection', 'Localizing unfamiliar objects',
+        'We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.',
+        ('EyeVLA · p. 8', EYE + '#page=8'),
+        ('3D detection paper', 'https://arxiv.org/abs/2612.19701')),
+    'text': (
+        'Scene text detection', 'Finding text in an image',
+        'Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.',
+        ('Beyond OCR · p. 17', SURVEY + 'paper.pdf#page=17'),
+        ('OCR catalog', SURVEY + 'search.html?category=ocr')),
+    'space': (
+        '3D vision', 'EvaGaussians',
+        'We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.',
+        ('Read paper', 'https://arxiv.org/abs/2405.20224'),
+        ('Tune-Your-Style', 'https://arxiv.org/abs/2602.00618'),
+        ('Sparse views', 'https://arxiv.org/abs/2512.10369')),
+    'camera': (
+        'Active perception', 'EyeVLA',
+        'Given an image and a request, EyeVLA decides how to pan, tilt and zoom a real camera. We trained it with 500 real-world examples.',
+        ('Read paper', 'https://arxiv.org/abs/2511.15279')),
+    'document': (
+        'Document understanding', 'Beyond OCR',
+        'Our interactive survey follows evidence from page layout and text recognition through retrieval to document question answering.',
+        ('Explore survey', SURVEY),
+        ('DocThinker', 'https://github.com/Yang-Jiashu/Doc-thinker')),
+    'language': (
+        'Knowledge modeling', 'Kongzi',
+        'We trained a language model for Chinese history by rewarding answers whose people, places and relationships match historical records.',
+        ('Read paper', 'https://arxiv.org/abs/2504.09488v2'),
+        ('Models', 'https://huggingface.co/Kongzi-LLM'),
+        ('Wenyuan Pavilion', 'https://wenyuan-ge.github.io/')),
+    'reasoning': (
+        'Multimodal reasoning', 'AutoThinkRAG',
+        'We adapt retrieval to each question. A vision-language model reads the relevant passages and a language model reasons over the evidence.',
+        ('Read paper', 'https://arxiv.org/abs/2603.05551'),
+        ('DocThinker', 'https://github.com/Yang-Jiashu/Doc-thinker')),
+    'agent': (
+        'AI agents', 'Table question answering',
+        'At Meituan, I worked on agents that answer spreadsheet questions. Our Beyond OCR survey covers how agents plan and verify table operations.',
+        ('Beyond OCR · p. 20', SURVEY + 'paper.pdf#page=20'),
+        ('LongHorizonOS', 'https://github.com/Yang-Jiashu/LongHorizonOS')),
+    'landscape': (
+        'Current research', 'World Models & VLA',
+        'At Qianli, I lead a team developing VLA architectures. In EyeVLA, I explored how to turn visual and language inputs into camera actions.',
+        ('VLA method · p. 3', EYE + '#page=3'),
+        ('Current role', '#experience')),
+}
 
 
 def label(x, y, value, size, style='', color=INK, anchor='middle'):
@@ -160,6 +216,7 @@ def stage(item, x, y, color, compact=False):
 
 
 def wide():
+    bounds = {'street': (0, 90, 222, 270), 'landscape': (1026, 90, 222, 270)}
     out = [label(98, 117, '2023', 16, 'code', RED),
            art('street', 98, 199, .97),
            label(98, 289, 'How can a machine', 23, 'serif'),
@@ -179,13 +236,15 @@ def wide():
         for x in (444, 624, 804):
             out.append(trace(f'M{x-4} {y-4}l5 4 -5 4', color, 1.7))
         for x, item in zip((354, 534, 714, 894), items):
+            bounds[item[0]] = (x-84, y-81, 168, 164)
             out += [stop(x, y, color), stage(item, x, y-45, color)]
     out += [trace('M195 234h15M1038 234h17M1049 229l6 5 -6 5', INK, 1.7),
             stop(210, 234, INK), stop(1038, 234, INK)]
-    return 1248, 462, out
+    return 1248, 462, out, bounds
 
 
 def narrow():
+    bounds = {'street': (0, 2, 360, 137), 'landscape': (0, 680, 360, 153)}
     out = [art('street', 66, 65, .73),
            label(246, 24, '2023', 13, 'code', RED),
            label(246, 52, 'How can a machine', 20, 'serif'),
@@ -204,15 +263,26 @@ def narrow():
         for y in (319, 429, 539):
             out.append(trace(f'M{rail-4} {y-3}l4 5 4 -5', color, 1.6))
         for item, y in zip(items, (255, 365, 475, 585)):
+            bounds[item[0]] = (2 if rail < x else 182, y-28, 176, 106)
             out += [stop(rail, y+16, color), stage(item, x, y, color, True)]
     out += [trace('M180 117v13M180 691v18m-5 -6 5 6 5 -6', INK, 1.6),
             stop(180, 130, INK), stop(180, 691, INK)]
-    return 360, 835, out
+    return 360, 835, out, bounds
 
 
-def render(name, width, height, body):
-    layout = '\n'.join(body)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+def svg_links(bounds):
+    # These native links also work when the full-size SVG opens in a separate tab.
+    for key, (topic, title, summary, primary, *_) in WORKS.items():
+        x, y, w, h = bounds[key]
+        yield (f'<a href="{escape(primary[1])}" target="_blank" rel="noopener noreferrer" '
+               f'aria-label="{escape(topic)} · {escape(title)}">'
+               f'<title>{escape(title)} — {escape(summary)}</title>'
+               f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/></a>')
+
+
+def render(name, width, height, body, bounds):
+    layout = '\n'.join([*body, *svg_links(bounds)])
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="group" aria-labelledby="title" aria-describedby="desc" stroke-linejoin="round" stroke-linecap="round">
 <title id="title">Research journey of Jiashu Yang</title>
 <desc id="desc">In 2023 I began studying how to see fine details at a distance. Open-world object detection, scene text detection and 3D vision led me to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my work on World Models and VLA.</desc>
 <style>
@@ -220,6 +290,8 @@ text {{font-family:Arial,Helvetica,sans-serif}}
 .code {{font-family:Consolas,"Liberation Mono",monospace;letter-spacing:1px;font-weight:600}}
 .serif,.question,.project {{font-family:"Times New Roman",Times,serif}}
 .question,.project {{font-style:italic}}
+a rect {{fill:transparent}}
+a:hover rect,a:focus rect {{fill:#316654;fill-opacity:.07;stroke:#316654}}
 </style>
 <rect width="{width}" height="{height}" fill="{PAPER}"/>
 {symbols()}
@@ -229,6 +301,48 @@ text {{font-family:Arial,Helvetica,sans-serif}}
     (IMAGES / f'{name}.svg').write_text(svg, encoding='utf-8')
 
 
+
+def inset(layout, key):
+    width, height, _, bounds = layout
+    x, y, w, h = bounds[key]
+    return ' '.join(f'{p:.4f}%' for p in (
+        100*y/height, 100*(width-x-w)/width, 100*(height-y-h)/height, 100*x/width))
+
+
+def link(url, text, attrs=''):
+    target = '' if url.startswith('#') else ' target="_blank" rel="noopener noreferrer"'
+    return f'<a href="{escape(url)}"{target}{attrs}>{escape(text)}</a>'
+
+
+def homepage_links(desktop, mobile):
+    """The same hit regions as the SVG, scaled to the displayed picture, even without JS."""
+    for key, (topic, title, summary, primary, *other) in WORKS.items():
+        accent = RED if key in ('document', 'language', 'reasoning', 'agent') else GREEN
+        name = escape(f'{topic} — {title} · {primary[0]}')
+        target = link(primary[1], '', f' class="journey-target" aria-label="{name}" aria-describedby="note-{key}"')
+        resources = ''.join(link(url, text) for text, url in (primary, *other))
+        yield f'''                <div class="journey-node" data-work="{key}" style="--wide: {inset(desktop, key)}; --narrow: {inset(mobile, key)}; --accent: {accent}">
+                    {target}
+                    <div class="journey-preview" hidden>
+                        <div class="journey-note">
+                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                            <span>{escape(topic)}</span>
+                            <h3>{escape(title)}</h3>
+                            <p id="note-{key}">{escape(summary)}</p>
+                            <div class="journey-resources">{resources}</div>
+                        </div>
+                    </div>
+                </div>'''
+
+
 if __name__ == '__main__':
-    render('research-journey', *wide())
-    render('research-journey-mobile', *narrow())
+    desktop, mobile = wide(), narrow()
+    render('research-journey', *desktop)
+    render('research-journey-mobile', *mobile)
+    page = IMAGES.parent / 'index.html'
+    start, end = '<!-- Generated journey links -->', '<!-- End journey links -->'
+    html = page.read_text(encoding='utf-8')
+    before, rest = html.split(start)
+    _, after = rest.split(end)
+    links = '\n'.join(homepage_links(desktop, mobile))
+    page.write_text(f'{before}{start}\n{links}\n                {end}{after}', encoding='utf-8')

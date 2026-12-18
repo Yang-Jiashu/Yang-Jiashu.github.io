@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 462" role="img" aria-labelledby="title desc" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 462" role="group" aria-labelledby="title" aria-describedby="desc" stroke-linejoin="round" stroke-linecap="round">
 <title id="title">Research journey of Jiashu Yang</title>
 <desc id="desc">In 2023 I began studying how to see fine details at a distance. Open-world object detection, scene text detection and 3D vision led me to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my work on World Models and VLA.</desc>
 <style>
@@ -6,6 +6,8 @@ text {font-family:Arial,Helvetica,sans-serif}
 .code {font-family:Consolas,"Liberation Mono",monospace;letter-spacing:1px;font-weight:600}
 .serif,.question,.project {font-family:"Times New Roman",Times,serif}
 .question,.project {font-style:italic}
+a rect {fill:transparent}
+a:hover rect,a:focus rect {fill:#316654;fill-opacity:.07;stroke:#316654}
 </style>
 <rect width="1248" height="462" fill="#f8f7f2"/>
 <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#638473" stroke-width=".7" opacity=".7"/></pattern>
@@ -62,4 +64,14 @@ text {font-family:Arial,Helvetica,sans-serif}
 <path d="M195 234h15M1038 234h17M1049 229l6 5 -6 5" fill="none" stroke="#263c34" stroke-width="1.7"/>
 <circle cx="210" cy="234" r="6" fill="#f8f7f2" stroke="#263c34" stroke-width="1.5"/><circle cx="210" cy="234" r="2.6" fill="#263c34"/>
 <circle cx="1038" cy="234" r="6" fill="#f8f7f2" stroke="#263c34" stroke-width="1.5"/><circle cx="1038" cy="234" r="2.6" fill="#263c34"/>
+<a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer" aria-label="2023 · Starting question · Seeing details from afar"><title>Seeing details from afar — Can a robot read a label across a room without moving closer? This question motivated our work on a camera that can turn and zoom.</title><rect x="0" y="90" width="222" height="270" rx="6"/></a>
+<a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer" aria-label="Open-world object detection · Localizing unfamiliar objects"><title>Localizing unfamiliar objects — We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.</title><rect x="270" y="40" width="168" height="164" rx="6"/></a>
+<a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer" aria-label="Scene text detection · Finding text in an image"><title>Finding text in an image — Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.</title><rect x="450" y="40" width="168" height="164" rx="6"/></a>
+<a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer" aria-label="3D vision · EvaGaussians"><title>EvaGaussians — We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.</title><rect x="630" y="40" width="168" height="164" rx="6"/></a>
+<a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer" aria-label="Active perception · EyeVLA"><title>EyeVLA — Given an image and a request, EyeVLA decides how to pan, tilt and zoom a real camera. We trained it with 500 real-world examples.</title><rect x="810" y="40" width="168" height="164" rx="6"/></a>
+<a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer" aria-label="Document understanding · Beyond OCR"><title>Beyond OCR — Our interactive survey follows evidence from page layout and text recognition through retrieval to document question answering.</title><rect x="270" y="266" width="168" height="164" rx="6"/></a>
+<a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer" aria-label="Knowledge modeling · Kongzi"><title>Kongzi — We trained a language model for Chinese history by rewarding answers whose people, places and relationships match historical records.</title><rect x="450" y="266" width="168" height="164" rx="6"/></a>
+<a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer" aria-label="Multimodal reasoning · AutoThinkRAG"><title>AutoThinkRAG — We adapt retrieval to each question. A vision-language model reads the relevant passages and a language model reasons over the evidence.</title><rect x="630" y="266" width="168" height="164" rx="6"/></a>
+<a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer" aria-label="AI agents · Table question answering"><title>Table question answering — At Meituan, I worked on agents that answer spreadsheet questions. Our Beyond OCR survey covers how agents plan and verify table operations.</title><rect x="810" y="266" width="168" height="164" rx="6"/></a>
+<a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer" aria-label="Current research · World Models &amp; VLA"><title>World Models &amp; VLA — At Qianli, I lead a team developing VLA architectures. In EyeVLA, I explored how to turn visual and language inputs into camera actions.</title><rect x="1026" y="90" width="222" height="270" rx="6"/></a>
 </svg>

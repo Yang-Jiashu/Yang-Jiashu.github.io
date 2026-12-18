@@ -92,7 +92,49 @@ h1 { font-family: var(--serif); font-size: clamp(64px, 6.1vw, 88px); line-height
 .journey-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
 .journey-heading a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
 .journey-heading svg { color: var(--lead); }
-.journey img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.journey-hint { margin: -16px 0 28px; color: #657061; font-size: 14px; line-height: 1.55; }
+.journey-hint span + span { display: none; }
+@media (hover: none) {
+    .journey-hint span:first-child { display: none; }
+    .journey-hint span + span { display: inline; }
+}
+.journey-map { position: relative; margin-inline: auto; }
+.journey img { display: block; width: 100%; height: auto; }
+.journey-node { position: absolute; inset: var(--wide); }
+.journey-target { position: absolute; inset: 0; color: var(--accent); border-radius: 5px; scroll-margin-top: 110px; }
+.journey-node.is-active { z-index: 5; }
+.journey-node.is-active .journey-target, .journey-target:hover {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 26%, transparent);
+}
+.journey-preview { position: absolute; top: 100%; width: min(392px, calc(100vw - 32px)); padding-top: 11px; }
+.journey-preview.is-above { top: auto; bottom: 100%; padding: 0 0 11px; }
+.journey-note {
+    max-height: var(--space); overflow-y: auto; padding: 14px 19px 10px; background: #fffef9; color: var(--ink);
+    border: 1px solid #c9d0c4; border-radius: 6px; box-shadow: 0 7px 24px #263c341a;
+}
+.journey-note::before {
+    content: ""; position: absolute; top: 6px; left: var(--tip); width: 10px; height: 10px;
+    background: #fffef9; border: solid #c9d0c4; border-width: 1px 0 0 1px;
+    transform: translateX(-50%) rotate(45deg);
+}
+.is-above .journey-note::before { top: auto; bottom: 6px; transform: translateX(-50%) rotate(225deg); }
+.journey-dismiss { display: none; }
+@media (any-pointer: coarse) {
+    .journey-dismiss { display: block; float: right; font-size: 24px; line-height: 40px; height: 40px; width: 40px; padding: 0; margin: -10px -12px 0 5px; border: 0; background: transparent; }
+    .journey-dismiss:focus-visible { outline-offset: -3px; }
+}
+.journey-note > span { display: block; font: 12px/1.4 var(--mono); color: var(--accent); }
+.journey-note h3 { font: 23px/1.2 var(--serif); margin: 4px 0 6px; letter-spacing: -.45px; text-wrap: balance; }
+.journey-note p { color: #4a594f; font-size: 15px; line-height: 1.5; }
+.journey-resources { display: flex; flex-wrap: wrap; gap: 0 15px; margin-top: 9px; border-top: 1px solid var(--line); padding-top: 4px; }
+.journey-resources a { padding: 5px 0; font-size: 14px; line-height: 1.5; color: var(--accent); }
+.journey-resources a:first-child { font-weight: 600; }
+.journey-resources a[target]::after {
+    content: ""; display: inline-block; margin-left: 6px; width: 9px; height: 9px;
+    border: solid currentColor; border-width: 1px 1px 0 0;
+    background: linear-gradient(135deg, transparent 43%, currentColor 45% 55%, transparent 57%);
+}
 .content-section { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 62px; padding: 55px 0; border-top: 1px solid var(--line); }
 .section-index { display: block; font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--lead); margin-bottom: 15px; }
 h2 { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 400; letter-spacing: -1.15px; }
@@ -200,7 +242,8 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .social-links { gap: 4px 16px; }
 }
 @media (max-width: 960px) {
-    .journey img { max-width: 450px; }
+    .journey-map { max-width: 450px; }
+    .journey-node { inset: var(--narrow); }
     .header-inner { height: 70px; }
     .menu-toggle { display: grid; align-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; border: 0; background: none; }
     .menu-toggle span { display: block; height: 1.5px; background: var(--ink); width: 22px; }
@@ -235,6 +278,9 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
 @media (max-width: 700px) {
     .journey { padding: 30px 0 24px; }
     .journey-heading { margin-bottom: 20px; }
+    .journey-hint { margin: -10px 0 18px; }
+    .journey-note { padding: 14px 16px 10px; }
+    .journey-resources a { padding-block: 8px; }
     .journey-heading h2 { font-size: clamp(25px, 7.5vw, 31px); }
     .journey-heading a { font-size: 14px; gap: 5px; }
     html { scroll-padding-top: 88px; }
