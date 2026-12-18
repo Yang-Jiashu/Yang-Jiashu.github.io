@@ -21,6 +21,7 @@ ROUTES = [
 ]
 
 # Each node opens its primary source. The preview can link to additional work.
+LOOKING_AGAIN = 'https://arxiv.org/abs/2612.19701v1'
 EYE = 'https://arxiv.org/pdf/2511.15279'
 SURVEY = 'https://yang-jiashu.github.io/document-intelligence-survey/'
 WORKS = {
@@ -32,7 +33,7 @@ WORKS = {
         'Open-world object detection', 'Localizing unfamiliar objects',
         'We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.',
         ('EyeVLA · p. 8', EYE + '#page=8'),
-        ('3D detection paper', 'https://arxiv.org/abs/2612.19701')),
+        ('Looking Again · 3D detection', LOOKING_AGAIN)),
     'text': (
         'Scene text detection', 'Finding text in an image',
         'Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.',
@@ -42,6 +43,7 @@ WORKS = {
         '3D vision', 'EvaGaussians',
         'We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.',
         ('Read paper', 'https://arxiv.org/abs/2405.20224'),
+        ('Looking Again · v1', LOOKING_AGAIN),
         ('Tune-Your-Style', 'https://arxiv.org/abs/2602.00618'),
         ('Sparse views', 'https://arxiv.org/abs/2512.10369')),
     'camera': (
@@ -70,9 +72,10 @@ WORKS = {
         ('Beyond OCR · p. 20', SURVEY + 'paper.pdf#page=20'),
         ('LongHorizonOS', 'https://github.com/Yang-Jiashu/LongHorizonOS')),
     'landscape': (
-        'Current research', 'World Models & VLA',
-        'At Qianli, I lead a team developing VLA architectures. In EyeVLA, I explored how to turn visual and language inputs into camera actions.',
-        ('VLA method · p. 3', EYE + '#page=3'),
+        'Current research', 'Foundation Models',
+        'I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.',
+        ('Omni-modal LLMs', 'https://arxiv.org/abs/2611.39519'),
+        ('EyeVLA', EYE + '#page=3'),
         ('Current role', '#experience')),
 }
 
@@ -215,58 +218,75 @@ def stage(item, x, y, color, compact=False):
     ])
 
 
+def group(part, *elements):
+    """The homepage animates these layers. The standalone SVG stays complete."""
+    return f'<g data-part="{part}">' + ''.join(elements) + '</g>'
+
+
 def wide():
     bounds = {'street': (0, 90, 222, 270), 'landscape': (1026, 90, 222, 270)}
-    out = [label(98, 117, '2023', 16, 'code', RED),
-           art('street', 98, 199, .97),
-           label(98, 289, 'How can a machine', 23, 'serif'),
-           label(98, 316, 'see fine details', 23, 'serif'),
-           label(98, 343, 'from a distance?', 23, 'serif'),
-           label(1150, 117, 'TODAY', 16, 'code', RED),
-           art('landscape', 1150, 199, .99),
-           label(1150, 297, 'World Models', 30, 'serif'),
-           label(1150, 333, '& VLA', 30, 'serif')]
+    out = [
+        group('question', label(98, 117, '2023', 16, 'code', RED),
+              art('street', 98, 199, .97),
+              label(98, 289, 'How can a machine', 23, 'serif'),
+              label(98, 316, 'see fine details', 23, 'serif'),
+              label(98, 343, 'from a distance?', 23, 'serif')),
+        group('answer', label(1150, 117, 'TODAY', 16, 'code', RED),
+              art('landscape', 1150, 193, .99),
+              label(1150, 278, 'Foundation', 29, 'serif'),
+              label(1150, 309, 'Models', 29, 'serif'),
+              label(1150, 338, 'World Models & VLA', 17, 'project', GREEN)),
+    ]
     for (name, question, color, items), y, divider in zip(ROUTES, (121, 347), (552, 572)):
-        out += [
-            label(divider-18, y-96, name.upper(), 15, 'code', color, 'end'),
-            trace(f'M{divider} {y-109}v16', '#a6b1a5', 1),
-            label(divider+18, y-95, ' '.join(question), 20, 'question', INK, 'start'),
-            trace(f'M210 234C251 234 239 {y} 299 {y}H949C1009 {y} 997 234 1038 234', color, 1.7),
+        layer = [
+            group('heading', label(divider-18, y-96, name.upper(), 15, 'code', color, 'end'),
+                  trace(f'M{divider} {y-109}v16', '#a6b1a5', 1),
+                  label(divider+18, y-95, ' '.join(question), 20, 'question', INK, 'start')),
+            trace(f'M210 234C251 234 239 {y} 299 {y}H949C1009 {y} 997 234 1038 234',
+                  color, 1.7, data_part='rail'),
         ]
         for x in (444, 624, 804):
-            out.append(trace(f'M{x-4} {y-4}l5 4 -5 4', color, 1.7))
+            layer.append(trace(f'M{x-4} {y-4}l5 4 -5 4', color, 1.7, data_part='arrow'))
         for x, item in zip((354, 534, 714, 894), items):
             bounds[item[0]] = (x-84, y-81, 168, 164)
-            out += [stop(x, y, color), stage(item, x, y-45, color)]
-    out += [trace('M195 234h15M1038 234h17M1049 229l6 5 -6 5', INK, 1.7),
-            stop(210, 234, INK), stop(1038, 234, INK)]
+            layer.append(group('station', stop(x, y, color), stage(item, x, y-45, color)))
+        out.append(group('branch', *layer))
+    out += [group('split', trace('M195 234h15', INK, 1.7), stop(210, 234, INK)),
+            group('merge', trace('M1038 234h17M1049 229l6 5 -6 5', INK, 1.7), stop(1038, 234, INK))]
     return 1248, 462, out, bounds
 
 
 def narrow():
     bounds = {'street': (0, 2, 360, 137), 'landscape': (0, 680, 360, 153)}
-    out = [art('street', 66, 65, .73),
-           label(246, 24, '2023', 13, 'code', RED),
-           label(246, 52, 'How can a machine', 20, 'serif'),
-           label(246, 75, 'see fine details', 20, 'serif'),
-           label(246, 98, 'from a distance?', 20, 'serif'),
-           art('landscape', 76, 780, .8),
-           label(253, 747, 'TODAY', 13, 'code', RED),
-           label(253, 780, 'World Models', 25, 'serif'),
-           label(253, 808, '& VLA', 25, 'serif')]
+    out = [
+        group('question', art('street', 66, 65, .73),
+              label(246, 24, '2023', 13, 'code', RED),
+              label(246, 52, 'How can a machine', 20, 'serif'),
+              label(246, 75, 'see fine details', 20, 'serif'),
+              label(246, 98, 'from a distance?', 20, 'serif')),
+        group('answer', art('landscape', 76, 780, .8),
+              label(253, 732, 'TODAY', 13, 'code', RED),
+              label(253, 762, 'Foundation', 25, 'serif'),
+              label(253, 789, 'Models', 25, 'serif'),
+              label(253, 816, 'World Models & VLA', 15, 'project', GREEN)),
+    ]
     for (name, question, color, items), rail, x in zip(ROUTES, (11, 349), (96, 264)):
         first, second = question
-        out += [trace(f'M180 130C180 167 {rail} 118 {rail} 193V626C{rail} 705 180 647 180 691', color, 1.55),
-                label(x, 180, name.upper(), 12, 'code', color),
-                label(x, 201, first, 15, 'question'),
-                label(x, 218, second, 15, 'question')]
+        layer = [
+            group('heading', label(x, 180, name.upper(), 12, 'code', color),
+                  label(x, 201, first, 15, 'question'),
+                  label(x, 218, second, 15, 'question')),
+            trace(f'M180 130C180 167 {rail} 118 {rail} 193V626C{rail} 705 180 647 180 691',
+                  color, 1.55, data_part='rail'),
+        ]
         for y in (319, 429, 539):
-            out.append(trace(f'M{rail-4} {y-3}l4 5 4 -5', color, 1.6))
+            layer.append(trace(f'M{rail-4} {y-3}l4 5 4 -5', color, 1.6, data_part='arrow'))
         for item, y in zip(items, (255, 365, 475, 585)):
             bounds[item[0]] = (2 if rail < x else 182, y-28, 176, 106)
-            out += [stop(rail, y+16, color), stage(item, x, y, color, True)]
-    out += [trace('M180 117v13M180 691v18m-5 -6 5 6 5 -6', INK, 1.6),
-            stop(180, 130, INK), stop(180, 691, INK)]
+            layer.append(group('station', stop(rail, y+16, color), stage(item, x, y, color, True)))
+        out.append(group('branch', *layer))
+    out += [group('split', trace('M180 117v13', INK, 1.6), stop(180, 130, INK)),
+            group('merge', trace('M180 691v18m-5 -6 5 6 5 -6', INK, 1.6), stop(180, 691, INK))]
     return 360, 835, out, bounds
 
 
@@ -284,7 +304,7 @@ def render(name, width, height, body, bounds):
     layout = '\n'.join([*body, *svg_links(bounds)])
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="group" aria-labelledby="title" aria-describedby="desc" stroke-linejoin="round" stroke-linecap="round">
 <title id="title">Research journey of Jiashu Yang</title>
-<desc id="desc">In 2023 I began studying how to see fine details at a distance. Open-world object detection, scene text detection and 3D vision led me to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my work on World Models and VLA.</desc>
+<desc id="desc">In 2023 I began studying how to see fine details at a distance. Open-world object detection, scene text detection and 3D vision led me to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.</desc>
 <style>
 text {{font-family:Arial,Helvetica,sans-serif}}
 .code {{font-family:Consolas,"Liberation Mono",monospace;letter-spacing:1px;font-weight:600}}

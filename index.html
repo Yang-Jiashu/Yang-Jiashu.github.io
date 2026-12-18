@@ -8,9 +8,10 @@
     <title>Jiashu Yang | Personal Homepage</title>
     <link rel="icon" href="images/favicon.ico?v=poplar1" sizes="16x16 32x32 48x48" type="image/x-icon">
     <link rel="icon" href="images/favicon.svg?v=poplar1" sizes="any" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=journey4">
+    <link rel="stylesheet" href="css/style.css?v=journey5">
     <script src="js/main.js?v=elastic2" defer></script>
-    <script src="js/research-journey.js" defer></script>
+    <script src="js/research-journey.js?v=motion1" defer></script>
+    <script src="js/journey-motion.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -79,15 +80,19 @@
         <section class="journey" id="research-journey" aria-labelledby="journey-heading">
             <div class="journey-heading">
                 <h2 id="journey-heading">Research journey</h2>
-                <a href="images/research-journey.svg?v=links1" target="_blank" rel="noopener noreferrer">Full size
+                <button type="button" class="journey-replay" aria-label="Replay research journey animation" hidden>
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a6.4 6.4 0 1 1 1.4 5.2"/></svg>
+                    <span>Replay</span>
+                </button>
+                <a href="images/research-journey.svg?v=motion1" target="_blank" rel="noopener noreferrer">Full size
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M5 2h9v9"/></svg>
                 </a>
             </div>
             <p class="journey-hint" hidden><span>Hover over a node to preview the work. Click to open it.</span><span>Tap a node to see the work and its links.</span></p>
             <div class="journey-map">
                 <picture>
-                    <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=links1" width="360" height="835">
-                    <img src="images/research-journey.svg?v=links1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my work on World Models and VLA.">
+                    <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=motion1" width="360" height="835">
+                    <img src="images/research-journey.svg?v=motion1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.">
                 </picture>
                 <!-- Generated journey links -->
                 <div class="journey-node" data-work="street" style="--wide: 19.4805% 82.2115% 22.0779% 0.0000%; --narrow: 0.2395% 0.0000% 83.3533% 0.0000%; --accent: #316654">
@@ -110,7 +115,7 @@
                             <span>Open-world object detection</span>
                             <h3>Localizing unfamiliar objects</h3>
                             <p id="note-objects">We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer">EyeVLA · p. 8</a><a href="https://arxiv.org/abs/2612.19701" target="_blank" rel="noopener noreferrer">3D detection paper</a></div>
+                            <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer">EyeVLA · p. 8</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · 3D detection</a></div>
                         </div>
                     </div>
                 </div>
@@ -134,7 +139,7 @@
                             <span>3D vision</span>
                             <h3>EvaGaussians</h3>
                             <p id="note-space">We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://arxiv.org/abs/2602.00618" target="_blank" rel="noopener noreferrer">Tune-Your-Style</a><a href="https://arxiv.org/abs/2512.10369" target="_blank" rel="noopener noreferrer">Sparse views</a></div>
+                            <div class="journey-resources"><a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · v1</a><a href="https://arxiv.org/abs/2602.00618" target="_blank" rel="noopener noreferrer">Tune-Your-Style</a><a href="https://arxiv.org/abs/2512.10369" target="_blank" rel="noopener noreferrer">Sparse views</a></div>
                         </div>
                     </div>
                 </div>
@@ -199,14 +204,14 @@
                     </div>
                 </div>
                 <div class="journey-node" data-work="landscape" style="--wide: 19.4805% 0.0000% 22.0779% 82.2115%; --narrow: 81.4371% 0.0000% 0.2395% 0.0000%; --accent: #316654">
-                    <a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Current research — World Models &amp; VLA · VLA method · p. 3" aria-describedby="note-landscape"></a>
+                    <a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Current research — Foundation Models · Omni-modal LLMs" aria-describedby="note-landscape"></a>
                     <div class="journey-preview" hidden>
                         <div class="journey-note">
                             <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
                             <span>Current research</span>
-                            <h3>World Models &amp; VLA</h3>
-                            <p id="note-landscape">At Qianli, I lead a team developing VLA architectures. In EyeVLA, I explored how to turn visual and language inputs into camera actions.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer">VLA method · p. 3</a><a href="#experience">Current role</a></div>
+                            <h3>Foundation Models</h3>
+                            <p id="note-landscape">I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.</p>
+                            <div class="journey-resources"><a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer">Omni-modal LLMs</a><a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer">EyeVLA</a><a href="#experience">Current role</a></div>
                         </div>
                     </div>
                 </div>

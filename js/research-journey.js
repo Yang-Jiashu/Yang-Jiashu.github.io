@@ -6,6 +6,7 @@
     const header = document.querySelector('.site-header');
     let active;
     let firstTap;
+    let hovered;
     let hoverTimer;
 
     function placePreview() {
@@ -56,8 +57,10 @@
 
     for (const node of map.querySelectorAll('.journey-node')) {
         node.querySelector('.journey-dismiss').addEventListener('click', dismiss);
-        node.addEventListener('pointerenter', event => {
-            if (event.pointerType !== 'mouse') return;
+        // Scrolling a node under a stationary cursor shouldn't cover the animation.
+        node.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' || hovered === node) return;
+            hovered = node;
             // Allow diagonal movement from a narrow node to the wider list of papers.
             if (active && node !== active) {
                 clearTimeout(hoverTimer);
@@ -67,7 +70,9 @@
             }
         });
         node.addEventListener('pointerleave', event => {
-            if (event.pointerType !== 'mouse' || !active) return;
+            if (event.pointerType !== 'mouse') return;
+            hovered = null;
+            if (!active) return;
             clearTimeout(hoverTimer);
             if (!active.querySelector(':focus-visible')) hoverTimer = setTimeout(closePreview, 140);
         });
