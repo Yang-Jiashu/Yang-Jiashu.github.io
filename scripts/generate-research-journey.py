@@ -32,12 +32,12 @@ WORKS = {
         ('Look, Zoom, Understand · p. 2', EYE + '#page=2')),
     'objects': (
         'Open-world object detection', 'Localizing unfamiliar objects',
-        'We used Rexverse-2M to teach EyeVLA to find a named object before moving the camera.',
+        'We trained EyeVLA on Rexverse-2M to find named objects. In Looking Again, I tested how extra views affect 3D detection.',
         ('EyeVLA · p. 8', EYE + '#page=8'),
         ('Looking Again', LOOKING_AGAIN)),
     'text': (
         'Scene text detection', 'Finding text in an image',
-        'Our Beyond OCR survey examines how detectors find lines of text in a scene and what a reader can recover from them.',
+        'Beyond OCR covers scene text detection. In this example, a reader locates a date and its label on a scanned form.',
         ('Beyond OCR · p. 17', SURVEY + 'paper.pdf#page=17'),
         ('OCR catalog', SURVEY + 'search.html?category=ocr')),
     'space': (
@@ -75,10 +75,36 @@ WORKS = {
         ('LongHorizonOS', 'https://github.com/Yang-Jiashu/LongHorizonOS')),
     'landscape': (
         'Current research', 'Foundation Models',
-        'I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.',
+        'I study how world models and vision-language-action models connect perception, reasoning and action. In SOC, we tested which audio and video tokens to keep.',
         ('Omni-modal Compression can be Surprisingly Simple', 'https://arxiv.org/abs/2611.39519'),
         ('EyeVLA', EYE + '#page=3'),
         ('Current role', '#experience')),
+}
+
+
+# Original paper figures. Some nodes share a paper but illustrate different questions.
+SURVEY_PDF = SURVEY + 'paper.pdf'
+FIGURES = {
+    'street': ('EyeVLA', 1, EYE + '#page=1',
+               'A fixed camera misses the requested bottle. EyeVLA zooms in to read its label.'),
+    'objects': ('Looking Again', 1, 'https://arxiv.org/pdf/2612.19701v1#page=1',
+                'A detector compares the original, zoomed and mirrored views of a street.'),
+    'document': ('Beyond OCR', 4, SURVEY_PDF + '#page=6',
+                 'One page annotated with region boxes, reading order and a hierarchy of sections.'),
+    'text': ('Beyond OCR', 6, SURVEY_PDF + '#page=10',
+             'Two boxes mark the date field and the date September 22, 1997 on a scanned form.'),
+    'language': ('Kongzi', 1, 'https://arxiv.org/pdf/2504.09488v2#page=1',
+                 'Three models respond to a misleading question about the Battle of Changban.'),
+    'space': ('EvaGaussians', 1, 'https://arxiv.org/pdf/2405.20224#page=1',
+              'Blurry frames and camera events produce a sharp new view of a city block.'),
+    'reasoning': ('AutoThinkRAG', 1, 'https://arxiv.org/pdf/2603.05551#page=1',
+                  'AutoThinkRAG routes questions through different retrieval paths based on their complexity.'),
+    'camera': ('EyeVLA', 2, EYE + '#page=4',
+               'An image and a request guide the camera to locate a medicine box and zoom in.'),
+    'agent': ('Beyond OCR', 9, SURVEY_PDF + '#page=18',
+              'A FinQA example uses two rows of a table to calculate a $94 million change in revenue.'),
+    'landscape': ('SOC', 4, 'https://arxiv.org/pdf/2611.39519#page=5',
+                  'Simple Omni Compression selects audio and video tokens and uses the question to refine the selection.'),
 }
 
 
@@ -361,11 +387,17 @@ def homepage_details():
         yield f'<div class="journey-step" data-step="{step}">'
         for key in keys:
             topic, title, summary, *sources = WORKS[key]
+            paper, number, pdf, alt = FIGURES[key]
+            image = f'images/journey-teasers/{key}'
             resources = ''.join(link(url, text) for text, url in sources)
             yield f'''    <article class="journey-work" data-entry="{key}">
         <header><span>{escape(topic)}</span><h3>{escape(title)}</h3></header>
         <p id="note-{key}">{escape(summary)}</p>
         <div class="journey-resources">{resources}</div>
+        <a class="journey-teaser" href="{image}.webp" data-paper="{escape(pdf)}" aria-label="Enlarge {escape(paper)} figure {number}" aria-haspopup="dialog" aria-controls="research-art-modal">
+            <img src="{image}-small.webp" alt="{escape(alt)}" decoding="async" fetchpriority="low">
+            <span><span>{escape(paper)} · </span>Fig. {number}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+        </a>
     </article>'''
         yield '</div>'
 

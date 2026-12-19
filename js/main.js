@@ -125,17 +125,28 @@
 
     const artModal = document.querySelector('#research-art-modal');
     const artImage = document.querySelector('#research-art-image');
+    const original = document.querySelector('#research-art-original');
+    const paperLink = document.querySelector('#research-art-paper');
     let lastArtworkTrigger;
-    artworks.forEach(artwork => {
+    // The paper figures share the viewer, but only the introductory drawings animate.
+    document.querySelectorAll('[data-artwork], .journey-teaser').forEach(artwork => {
         artwork.addEventListener('click', event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!artModal.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             resetArtworkMotion();
             lastArtworkTrigger = artwork;
+            const paper = artwork.dataset.paper;
             artImage.src = artwork.href;
-            artImage.alt = artwork.dataset.artAlt;
-            document.querySelector('#research-art-title').textContent = artwork.closest('.research-view').querySelector('h2').textContent;
-            document.querySelector('#research-art-original').href = artwork.href;
+            artImage.alt = artwork.dataset.artAlt || artwork.querySelector('img').alt;
+            document.querySelector('#research-art-title').textContent = paper
+                ? artwork.textContent.trim()
+                : artwork.closest('.research-view').querySelector('h2').textContent;
+            original.href = artwork.href;
+            original.textContent = paper ? 'Full size' : 'Open original';
+            if (paperLink) {
+                paperLink.hidden = !paper;
+                if (paper) paperLink.href = paper;
+            }
             artModal.showModal();
             document.body.classList.add('modal-open');
         });
@@ -147,6 +158,7 @@
         if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) artModal.close();
     });
     artModal.addEventListener('close', () => {
+        artImage.removeAttribute('src');
         document.body.classList.remove('modal-open');
         lastArtworkTrigger?.focus({ preventScroll: true });
     });

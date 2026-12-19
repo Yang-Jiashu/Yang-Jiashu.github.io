@@ -8,8 +8,8 @@
     <title>Jiashu Yang | Personal Homepage</title>
     <link rel="icon" href="images/favicon.ico?v=poplar1" sizes="16x16 32x32 48x48" type="image/x-icon">
     <link rel="icon" href="images/favicon.svg?v=poplar1" sizes="any" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=journey7">
-    <script src="js/main.js?v=elastic2" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=journey8">
+    <script src="js/main.js?v=teasers1" defer></script>
     <script src="js/research-journey.js?v=works1" defer></script>
     <script src="js/journey-motion.js?v=works1" defer></script>
 </head>
@@ -85,19 +85,19 @@
                         <span>Show all</span>
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
                     </button>
-                    <a href="images/research-journey.svg?v=works1" target="_blank" rel="noopener noreferrer">Full size
+                    <a href="images/research-journey.svg?v=teasers1" target="_blank" rel="noopener noreferrer">Full size
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M5 2h9v9"/></svg>
                     </a>
                 </div>
                 <p class="journey-hint" hidden>
-                    <span class="journey-scroll-hint" hidden>Scroll to explore the work below.</span>
+                    <span class="journey-scroll-hint" hidden>Scroll to explore the papers. Select a figure to enlarge it.</span>
                     <span class="journey-mouse">Click a node to open its paper or project.</span>
                     <span class="journey-touch">Tap a node to select it.</span>
                 </p>
                 <div class="journey-map">
                     <picture>
-                        <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=works1" width="360" height="835">
-                        <img src="images/research-journey.svg?v=works1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.">
+                        <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=teasers1" width="360" height="835">
+                        <img src="images/research-journey.svg?v=teasers1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.">
                     </picture>
                     <!-- Generated journey links -->
                     <div class="journey-node" data-work="street" data-step="0" style="--wide: 19.4805% 82.2115% 22.0779% 0.0000%; --narrow: 0.2395% 0.0000% 83.3533% 0.0000%; --accent: #316654">
@@ -132,37 +132,57 @@
                     </div>
                     <!-- End journey links -->
                 </div>
-                <section class="journey-details" aria-label="Research and papers">
+                <section class="journey-details" aria-label="Research, papers and figures">
                     <!-- Generated journey details -->
                     <div class="journey-step" data-step="0">
                         <article class="journey-work" data-entry="street">
                             <header><span>2023 · Starting question</span><h3>Seeing details from afar</h3></header>
                             <p id="note-street">Can a robot read a label across a room without moving closer? That question led us to build EyeVLA, a system that can aim a camera and zoom in.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer">Look, Zoom, Understand · p. 2</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/street.webp" data-paper="https://arxiv.org/pdf/2511.15279#page=1" aria-label="Enlarge EyeVLA figure 1" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/street-small.webp" alt="A fixed camera misses the requested bottle. EyeVLA zooms in to read its label." decoding="async" fetchpriority="low">
+                                <span><span>EyeVLA · </span>Fig. 1<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <div class="journey-step" data-step="1">
                         <article class="journey-work" data-entry="objects">
                             <header><span>Open-world object detection</span><h3>Localizing unfamiliar objects</h3></header>
-                            <p id="note-objects">We used Rexverse-2M to teach EyeVLA to find a named object before moving the camera.</p>
+                            <p id="note-objects">We trained EyeVLA on Rexverse-2M to find named objects. In Looking Again, I tested how extra views affect 3D detection.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer">EyeVLA · p. 8</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/objects.webp" data-paper="https://arxiv.org/pdf/2612.19701v1#page=1" aria-label="Enlarge Looking Again figure 1" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/objects-small.webp" alt="A detector compares the original, zoomed and mirrored views of a street." decoding="async" fetchpriority="low">
+                                <span><span>Looking Again · </span>Fig. 1<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                         <article class="journey-work" data-entry="document">
                             <header><span>Document understanding</span><h3>Beyond OCR</h3></header>
                             <p id="note-document">We traced how systems read a page, retrieve evidence and use it to answer questions about a document.</p>
                             <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer">Interactive survey</a><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/document.webp" data-paper="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=6" aria-label="Enlarge Beyond OCR figure 4" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/document-small.webp" alt="One page annotated with region boxes, reading order and a hierarchy of sections." decoding="async" fetchpriority="low">
+                                <span><span>Beyond OCR · </span>Fig. 4<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <div class="journey-step" data-step="2">
                         <article class="journey-work" data-entry="text">
                             <header><span>Scene text detection</span><h3>Finding text in an image</h3></header>
-                            <p id="note-text">Our Beyond OCR survey examines how detectors find lines of text in a scene and what a reader can recover from them.</p>
+                            <p id="note-text">Beyond OCR covers scene text detection. In this example, a reader locates a date and its label on a scanned form.</p>
                             <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 17</a><a href="https://yang-jiashu.github.io/document-intelligence-survey/search.html?category=ocr" target="_blank" rel="noopener noreferrer">OCR catalog</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/text.webp" data-paper="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=10" aria-label="Enlarge Beyond OCR figure 6" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/text-small.webp" alt="Two boxes mark the date field and the date September 22, 1997 on a scanned form." decoding="async" fetchpriority="low">
+                                <span><span>Beyond OCR · </span>Fig. 6<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                         <article class="journey-work" data-entry="language">
                             <header><span>Knowledge modeling</span><h3>Kongzi</h3></header>
                             <p id="note-language">We trained Kongzi to answer questions about Chinese history, rewarding answers that match historical records.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://huggingface.co/Kongzi-LLM" target="_blank" rel="noopener noreferrer">Models</a><a href="https://wenyuan-ge.github.io/" target="_blank" rel="noopener noreferrer">Wenyuan Pavilion</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/language.webp" data-paper="https://arxiv.org/pdf/2504.09488v2#page=1" aria-label="Enlarge Kongzi figure 1" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/language-small.webp" alt="Three models respond to a misleading question about the Battle of Changban." decoding="async" fetchpriority="low">
+                                <span><span>Kongzi · </span>Fig. 1<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <div class="journey-step" data-step="3">
@@ -170,11 +190,19 @@
                             <header><span>3D vision</span><h3>EvaGaussians</h3></header>
                             <p id="note-space">We combined blurred images with event camera data to reconstruct 3D scenes and recover fine detail.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again</a><a href="https://arxiv.org/abs/2602.00618" target="_blank" rel="noopener noreferrer">Tune-Your-Style</a><a href="https://arxiv.org/abs/2512.10369" target="_blank" rel="noopener noreferrer">Sparse views</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/space.webp" data-paper="https://arxiv.org/pdf/2405.20224#page=1" aria-label="Enlarge EvaGaussians figure 1" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/space-small.webp" alt="Blurry frames and camera events produce a sharp new view of a city block." decoding="async" fetchpriority="low">
+                                <span><span>EvaGaussians · </span>Fig. 1<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                         <article class="journey-work" data-entry="reasoning">
                             <header><span>Multimodal reasoning</span><h3>AutoThinkRAG</h3></header>
                             <p id="note-reasoning">A vision-language model finds evidence on a page. A language model uses it to answer the question.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/reasoning.webp" data-paper="https://arxiv.org/pdf/2603.05551#page=1" aria-label="Enlarge AutoThinkRAG figure 1" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/reasoning-small.webp" alt="AutoThinkRAG routes questions through different retrieval paths based on their complexity." decoding="async" fetchpriority="low">
+                                <span><span>AutoThinkRAG · </span>Fig. 1<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <div class="journey-step" data-step="4">
@@ -182,18 +210,30 @@
                             <header><span>Active perception</span><h3>EyeVLA</h3></header>
                             <p id="note-camera">EyeVLA uses an image and a request to decide how to pan, tilt and zoom a camera. We trained it on 500 real examples.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer">Read paper</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/camera.webp" data-paper="https://arxiv.org/pdf/2511.15279#page=4" aria-label="Enlarge EyeVLA figure 2" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/camera-small.webp" alt="An image and a request guide the camera to locate a medicine box and zoom in." decoding="async" fetchpriority="low">
+                                <span><span>EyeVLA · </span>Fig. 2<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                         <article class="journey-work" data-entry="agent">
                             <header><span>AI agents</span><h3>Table question answering</h3></header>
                             <p id="note-agent">At Meituan, I worked on spreadsheet agents. Our survey examines how agents plan and check table operations.</p>
                             <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 20</a><a href="https://github.com/Yang-Jiashu/LongHorizonOS" target="_blank" rel="noopener noreferrer">LongHorizonOS</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/agent.webp" data-paper="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=18" aria-label="Enlarge Beyond OCR figure 9" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/agent-small.webp" alt="A FinQA example uses two rows of a table to calculate a $94 million change in revenue." decoding="async" fetchpriority="low">
+                                <span><span>Beyond OCR · </span>Fig. 9<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <div class="journey-step" data-step="5">
                         <article class="journey-work" data-entry="landscape">
                             <header><span>Current research</span><h3>Foundation Models</h3></header>
-                            <p id="note-landscape">I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.</p>
+                            <p id="note-landscape">I study how world models and vision-language-action models connect perception, reasoning and action. In SOC, we tested which audio and video tokens to keep.</p>
                             <div class="journey-resources"><a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer">Omni-modal Compression can be Surprisingly Simple</a><a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer">EyeVLA</a><a href="#experience">Current role</a></div>
+                            <a class="journey-teaser" href="images/journey-teasers/landscape.webp" data-paper="https://arxiv.org/pdf/2611.39519#page=5" aria-label="Enlarge SOC figure 4" aria-haspopup="dialog" aria-controls="research-art-modal">
+                                <img src="images/journey-teasers/landscape-small.webp" alt="Simple Omni Compression selects audio and video tokens and uses the question to refine the selection." decoding="async" fetchpriority="low">
+                                <span><span>SOC · </span>Fig. 4<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4m-2-2v4"/></svg></span>
+                            </a>
                         </article>
                     </div>
                     <!-- End journey details -->
@@ -322,7 +362,12 @@
         <img id="award-image" class="award-modal-image" alt="Award certificate">
     </dialog>
     <dialog id="research-art-modal" class="research-art-modal" aria-labelledby="research-art-title">
-        <div class="research-art-toolbar"><h2 id="research-art-title">Research illustration</h2><a id="research-art-original" href="images/research-worlds.svg" target="_blank" rel="noopener noreferrer">Open original ↗</a><button type="button" class="research-art-close" aria-label="Close illustration">×</button></div>
+        <div class="research-art-toolbar">
+            <h2 id="research-art-title">Research illustration</h2>
+            <a id="research-art-paper" target="_blank" rel="noopener noreferrer" hidden>View in paper</a>
+            <a id="research-art-original" href="images/research-worlds.svg" target="_blank" rel="noopener noreferrer">Open original</a>
+            <button type="button" class="research-art-close" aria-label="Close illustration">×</button>
+        </div>
         <img id="research-art-image" class="research-art-image" alt="">
     </dialog>
 </body>
