@@ -2,6 +2,7 @@
 from html import escape
 from math import exp, sin, cos
 from pathlib import Path
+from textwrap import indent
 
 IMAGES = Path(__file__).resolve().parents[1] / 'images'
 INK, GREEN, RED, PAPER = '#263c34', '#316654', '#a44633', '#f8f7f2'
@@ -364,5 +365,5 @@ if __name__ == '__main__':
     html = page.read_text(encoding='utf-8')
     before, rest = html.split(start)
     _, after = rest.split(end)
-    links = '\n'.join(homepage_links(desktop, mobile))
-    page.write_text(f'{before}{start}\n{links}\n                {end}{after}', encoding='utf-8')
+    links = indent('\n'.join(homepage_links(desktop, mobile)), '    ')
+    page.write_text(f'{before}{start}\n{links}\n                    {end}{after}', encoding='utf-8')

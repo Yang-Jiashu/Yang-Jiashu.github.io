@@ -30,11 +30,20 @@
         preview.style.setProperty('--space', Math.max(120, (useAbove ? above : below) - 15) + 'px');
     }
 
+    function setPreview(node, visible) {
+        node.classList.toggle('is-active', visible);
+        node.querySelector('.journey-preview').hidden = !visible;
+        // Emphasize even an upcoming stop without moving either path.
+        const drawing = map.querySelector('.journey-motion')?.shadowRoot;
+        const group = drawing?.querySelector(`use[href="#${node.dataset.work}"]`)?.parentElement;
+        if (visible) group?.style.setProperty('opacity', '1', 'important');
+        else group?.style.removeProperty('opacity');
+    }
+
     function closePreview() {
         clearTimeout(hoverTimer);
         if (!active) return;
-        active.querySelector('.journey-preview').hidden = true;
-        active.classList.remove('is-active');
+        setPreview(active, false);
         active = null;
     }
 
@@ -50,8 +59,7 @@
         if (active === node) return;
         closePreview();
         active = node;
-        node.classList.add('is-active');
-        node.querySelector('.journey-preview').hidden = false;
+        setPreview(node, true);
         placePreview();
     }
 
@@ -99,5 +107,11 @@
         if (active && event.key === 'Escape') dismiss();
     });
     window.addEventListener('resize', placePreview);
+    window.addEventListener('scroll', () => {
+        if (!active) return;
+        if (active.matches(':focus-within')) return placePreview();
+        hovered = null;
+        closePreview();
+    }, {passive: true});
     document.querySelector('.journey-hint').hidden = false;
 })();

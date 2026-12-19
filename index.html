@@ -8,10 +8,10 @@
     <title>Jiashu Yang | Personal Homepage</title>
     <link rel="icon" href="images/favicon.ico?v=poplar1" sizes="16x16 32x32 48x48" type="image/x-icon">
     <link rel="icon" href="images/favicon.svg?v=poplar1" sizes="any" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=journey5">
+    <link rel="stylesheet" href="css/style.css?v=journey6">
     <script src="js/main.js?v=elastic2" defer></script>
-    <script src="js/research-journey.js?v=motion1" defer></script>
-    <script src="js/journey-motion.js" defer></script>
+    <script src="js/research-journey.js?v=scroll1" defer></script>
+    <script src="js/journey-motion.js?v=scroll1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -78,144 +78,150 @@
         </section>
 
         <section class="journey" id="research-journey" aria-labelledby="journey-heading">
-            <div class="journey-heading">
-                <h2 id="journey-heading">Research journey</h2>
-                <button type="button" class="journey-replay" aria-label="Replay research journey animation" hidden>
-                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a6.4 6.4 0 1 1 1.4 5.2"/></svg>
-                    <span>Replay</span>
-                </button>
-                <a href="images/research-journey.svg?v=motion1" target="_blank" rel="noopener noreferrer">Full size
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M5 2h9v9"/></svg>
-                </a>
-            </div>
-            <p class="journey-hint" hidden><span>Hover over a node to preview the work. Click to open it.</span><span>Tap a node to see the work and its links.</span></p>
-            <div class="journey-map">
-                <picture>
-                    <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=motion1" width="360" height="835">
-                    <img src="images/research-journey.svg?v=motion1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.">
-                </picture>
-                <!-- Generated journey links -->
-                <div class="journey-node" data-work="street" style="--wide: 19.4805% 82.2115% 22.0779% 0.0000%; --narrow: 0.2395% 0.0000% 83.3533% 0.0000%; --accent: #316654">
-                    <a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="2023 · Starting question — Seeing details from afar · EyeVLA · p. 2" aria-describedby="note-street"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>2023 · Starting question</span>
-                            <h3>Seeing details from afar</h3>
-                            <p id="note-street">Can a robot read a label across a room without moving closer? This question motivated our work on a camera that can turn and zoom.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer">EyeVLA · p. 2</a></div>
+            <div class="journey-stage">
+                <div class="journey-heading">
+                    <h2 id="journey-heading">Research journey</h2>
+                    <button type="button" class="journey-skip" hidden>
+                        <span>Show all</span>
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+                    </button>
+                    <a href="images/research-journey.svg?v=motion1" target="_blank" rel="noopener noreferrer">Full size
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M5 2h9v9"/></svg>
+                    </a>
+                </div>
+                <p class="journey-hint" hidden>
+                    <span class="journey-scroll-hint" hidden>Scroll to follow both paths.</span>
+                    <span class="journey-mouse">Hover over a node for details. Click to open the work.</span>
+                    <span class="journey-touch">Tap a node for details.</span>
+                </p>
+                <div class="journey-map">
+                    <picture>
+                        <source media="(max-width: 960px)" srcset="images/research-journey-mobile.svg?v=motion1" width="360" height="835">
+                        <img src="images/research-journey.svg?v=motion1" width="1248" height="462" alt="In 2023 I began asking how a machine could see fine details from a distance. One path led from open-world object detection and scene text detection through 3D vision to active perception with EyeVLA. In parallel, I explored document understanding, language models, multimodal reasoning and agents. Both paths now inform my research on foundation models, including world models and vision-language-action systems.">
+                    </picture>
+                    <!-- Generated journey links -->
+                    <div class="journey-node" data-work="street" style="--wide: 19.4805% 82.2115% 22.0779% 0.0000%; --narrow: 0.2395% 0.0000% 83.3533% 0.0000%; --accent: #316654">
+                        <a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="2023 · Starting question — Seeing details from afar · EyeVLA · p. 2" aria-describedby="note-street"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>2023 · Starting question</span>
+                                <h3>Seeing details from afar</h3>
+                                <p id="note-street">Can a robot read a label across a room without moving closer? This question motivated our work on a camera that can turn and zoom.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=2" target="_blank" rel="noopener noreferrer">EyeVLA · p. 2</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="objects" style="--wide: 8.6580% 64.9038% 55.8442% 21.6346%; --narrow: 27.1856% 50.5556% 60.1198% 0.5556%; --accent: #316654">
-                    <a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Open-world object detection — Localizing unfamiliar objects · EyeVLA · p. 8" aria-describedby="note-objects"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Open-world object detection</span>
-                            <h3>Localizing unfamiliar objects</h3>
-                            <p id="note-objects">We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer">EyeVLA · p. 8</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · 3D detection</a></div>
+                    <div class="journey-node" data-work="objects" style="--wide: 8.6580% 64.9038% 55.8442% 21.6346%; --narrow: 27.1856% 50.5556% 60.1198% 0.5556%; --accent: #316654">
+                        <a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Open-world object detection — Localizing unfamiliar objects · EyeVLA · p. 8" aria-describedby="note-objects"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Open-world object detection</span>
+                                <h3>Localizing unfamiliar objects</h3>
+                                <p id="note-objects">We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/pdf/2511.15279#page=8" target="_blank" rel="noopener noreferrer">EyeVLA · p. 8</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · 3D detection</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="text" style="--wide: 8.6580% 50.4808% 55.8442% 36.0577%; --narrow: 40.3593% 50.5556% 46.9461% 0.5556%; --accent: #316654">
-                    <a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Scene text detection — Finding text in an image · Beyond OCR · p. 17" aria-describedby="note-text"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Scene text detection</span>
-                            <h3>Finding text in an image</h3>
-                            <p id="note-text">Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.</p>
-                            <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 17</a><a href="https://yang-jiashu.github.io/document-intelligence-survey/search.html?category=ocr" target="_blank" rel="noopener noreferrer">OCR catalog</a></div>
+                    <div class="journey-node" data-work="text" style="--wide: 8.6580% 50.4808% 55.8442% 36.0577%; --narrow: 40.3593% 50.5556% 46.9461% 0.5556%; --accent: #316654">
+                        <a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Scene text detection — Finding text in an image · Beyond OCR · p. 17" aria-describedby="note-text"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Scene text detection</span>
+                                <h3>Finding text in an image</h3>
+                                <p id="note-text">Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.</p>
+                                <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=17" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 17</a><a href="https://yang-jiashu.github.io/document-intelligence-survey/search.html?category=ocr" target="_blank" rel="noopener noreferrer">OCR catalog</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="space" style="--wide: 8.6580% 36.0577% 55.8442% 50.4808%; --narrow: 53.5329% 50.5556% 33.7725% 0.5556%; --accent: #316654">
-                    <a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="3D vision — EvaGaussians · Read paper" aria-describedby="note-space"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>3D vision</span>
-                            <h3>EvaGaussians</h3>
-                            <p id="note-space">We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · v1</a><a href="https://arxiv.org/abs/2602.00618" target="_blank" rel="noopener noreferrer">Tune-Your-Style</a><a href="https://arxiv.org/abs/2512.10369" target="_blank" rel="noopener noreferrer">Sparse views</a></div>
+                    <div class="journey-node" data-work="space" style="--wide: 8.6580% 36.0577% 55.8442% 50.4808%; --narrow: 53.5329% 50.5556% 33.7725% 0.5556%; --accent: #316654">
+                        <a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="3D vision — EvaGaussians · Read paper" aria-describedby="note-space"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>3D vision</span>
+                                <h3>EvaGaussians</h3>
+                                <p id="note-space">We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/abs/2405.20224" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://arxiv.org/abs/2612.19701v1" target="_blank" rel="noopener noreferrer">Looking Again · v1</a><a href="https://arxiv.org/abs/2602.00618" target="_blank" rel="noopener noreferrer">Tune-Your-Style</a><a href="https://arxiv.org/abs/2512.10369" target="_blank" rel="noopener noreferrer">Sparse views</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="camera" style="--wide: 8.6580% 21.6346% 55.8442% 64.9038%; --narrow: 66.7066% 50.5556% 20.5988% 0.5556%; --accent: #316654">
-                    <a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Active perception — EyeVLA · Read paper" aria-describedby="note-camera"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Active perception</span>
-                            <h3>EyeVLA</h3>
-                            <p id="note-camera">Given an image and a request, EyeVLA decides how to pan, tilt and zoom a real camera. We trained it with 500 real-world examples.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer">Read paper</a></div>
+                    <div class="journey-node" data-work="camera" style="--wide: 8.6580% 21.6346% 55.8442% 64.9038%; --narrow: 66.7066% 50.5556% 20.5988% 0.5556%; --accent: #316654">
+                        <a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Active perception — EyeVLA · Read paper" aria-describedby="note-camera"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Active perception</span>
+                                <h3>EyeVLA</h3>
+                                <p id="note-camera">Given an image and a request, EyeVLA decides how to pan, tilt and zoom a real camera. We trained it with 500 real-world examples.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/abs/2511.15279" target="_blank" rel="noopener noreferrer">Read paper</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="document" style="--wide: 57.5758% 64.9038% 6.9264% 21.6346%; --narrow: 27.1856% 0.5556% 60.1198% 50.5556%; --accent: #a44633">
-                    <a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Document understanding — Beyond OCR · Explore survey" aria-describedby="note-document"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Document understanding</span>
-                            <h3>Beyond OCR</h3>
-                            <p id="note-document">Our interactive survey follows evidence from page layout and text recognition through retrieval to document question answering.</p>
-                            <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer">Explore survey</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                    <div class="journey-node" data-work="document" style="--wide: 57.5758% 64.9038% 6.9264% 21.6346%; --narrow: 27.1856% 0.5556% 60.1198% 50.5556%; --accent: #a44633">
+                        <a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Document understanding — Beyond OCR · Explore survey" aria-describedby="note-document"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Document understanding</span>
+                                <h3>Beyond OCR</h3>
+                                <p id="note-document">Our interactive survey follows evidence from page layout and text recognition through retrieval to document question answering.</p>
+                                <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/" target="_blank" rel="noopener noreferrer">Explore survey</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="language" style="--wide: 57.5758% 50.4808% 6.9264% 36.0577%; --narrow: 40.3593% 0.5556% 46.9461% 50.5556%; --accent: #a44633">
-                    <a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Knowledge modeling — Kongzi · Read paper" aria-describedby="note-language"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Knowledge modeling</span>
-                            <h3>Kongzi</h3>
-                            <p id="note-language">We trained a language model for Chinese history by rewarding answers whose people, places and relationships match historical records.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://huggingface.co/Kongzi-LLM" target="_blank" rel="noopener noreferrer">Models</a><a href="https://wenyuan-ge.github.io/" target="_blank" rel="noopener noreferrer">Wenyuan Pavilion</a></div>
+                    <div class="journey-node" data-work="language" style="--wide: 57.5758% 50.4808% 6.9264% 36.0577%; --narrow: 40.3593% 0.5556% 46.9461% 50.5556%; --accent: #a44633">
+                        <a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Knowledge modeling — Kongzi · Read paper" aria-describedby="note-language"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Knowledge modeling</span>
+                                <h3>Kongzi</h3>
+                                <p id="note-language">We trained a language model for Chinese history by rewarding answers whose people, places and relationships match historical records.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/abs/2504.09488v2" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://huggingface.co/Kongzi-LLM" target="_blank" rel="noopener noreferrer">Models</a><a href="https://wenyuan-ge.github.io/" target="_blank" rel="noopener noreferrer">Wenyuan Pavilion</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="reasoning" style="--wide: 57.5758% 36.0577% 6.9264% 50.4808%; --narrow: 53.5329% 0.5556% 33.7725% 50.5556%; --accent: #a44633">
-                    <a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Multimodal reasoning — AutoThinkRAG · Read paper" aria-describedby="note-reasoning"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Multimodal reasoning</span>
-                            <h3>AutoThinkRAG</h3>
-                            <p id="note-reasoning">We adapt retrieval to each question. A vision-language model reads the relevant passages and a language model reasons over the evidence.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                    <div class="journey-node" data-work="reasoning" style="--wide: 57.5758% 36.0577% 6.9264% 50.4808%; --narrow: 53.5329% 0.5556% 33.7725% 50.5556%; --accent: #a44633">
+                        <a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Multimodal reasoning — AutoThinkRAG · Read paper" aria-describedby="note-reasoning"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Multimodal reasoning</span>
+                                <h3>AutoThinkRAG</h3>
+                                <p id="note-reasoning">We adapt retrieval to each question. A vision-language model reads the relevant passages and a language model reasons over the evidence.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/abs/2603.05551" target="_blank" rel="noopener noreferrer">Read paper</a><a href="https://github.com/Yang-Jiashu/Doc-thinker" target="_blank" rel="noopener noreferrer">DocThinker</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="agent" style="--wide: 57.5758% 21.6346% 6.9264% 64.9038%; --narrow: 66.7066% 0.5556% 20.5988% 50.5556%; --accent: #a44633">
-                    <a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="AI agents — Table question answering · Beyond OCR · p. 20" aria-describedby="note-agent"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>AI agents</span>
-                            <h3>Table question answering</h3>
-                            <p id="note-agent">At Meituan, I worked on agents that answer spreadsheet questions. Our Beyond OCR survey covers how agents plan and verify table operations.</p>
-                            <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 20</a><a href="https://github.com/Yang-Jiashu/LongHorizonOS" target="_blank" rel="noopener noreferrer">LongHorizonOS</a></div>
+                    <div class="journey-node" data-work="agent" style="--wide: 57.5758% 21.6346% 6.9264% 64.9038%; --narrow: 66.7066% 0.5556% 20.5988% 50.5556%; --accent: #a44633">
+                        <a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="AI agents — Table question answering · Beyond OCR · p. 20" aria-describedby="note-agent"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>AI agents</span>
+                                <h3>Table question answering</h3>
+                                <p id="note-agent">At Meituan, I worked on agents that answer spreadsheet questions. Our Beyond OCR survey covers how agents plan and verify table operations.</p>
+                                <div class="journey-resources"><a href="https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf#page=20" target="_blank" rel="noopener noreferrer">Beyond OCR · p. 20</a><a href="https://github.com/Yang-Jiashu/LongHorizonOS" target="_blank" rel="noopener noreferrer">LongHorizonOS</a></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="journey-node" data-work="landscape" style="--wide: 19.4805% 0.0000% 22.0779% 82.2115%; --narrow: 81.4371% 0.0000% 0.2395% 0.0000%; --accent: #316654">
-                    <a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Current research — Foundation Models · Omni-modal LLMs" aria-describedby="note-landscape"></a>
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>Current research</span>
-                            <h3>Foundation Models</h3>
-                            <p id="note-landscape">I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.</p>
-                            <div class="journey-resources"><a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer">Omni-modal LLMs</a><a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer">EyeVLA</a><a href="#experience">Current role</a></div>
+                    <div class="journey-node" data-work="landscape" style="--wide: 19.4805% 0.0000% 22.0779% 82.2115%; --narrow: 81.4371% 0.0000% 0.2395% 0.0000%; --accent: #316654">
+                        <a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer" class="journey-target" aria-label="Current research — Foundation Models · Omni-modal LLMs" aria-describedby="note-landscape"></a>
+                        <div class="journey-preview" hidden>
+                            <div class="journey-note">
+                                <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
+                                <span>Current research</span>
+                                <h3>Foundation Models</h3>
+                                <p id="note-landscape">I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.</p>
+                                <div class="journey-resources"><a href="https://arxiv.org/abs/2611.39519" target="_blank" rel="noopener noreferrer">Omni-modal LLMs</a><a href="https://arxiv.org/pdf/2511.15279#page=3" target="_blank" rel="noopener noreferrer">EyeVLA</a><a href="#experience">Current role</a></div>
+                            </div>
                         </div>
                     </div>
+                    <!-- End journey links -->
                 </div>
-                <!-- End journey links -->
             </div>
         </section>
 

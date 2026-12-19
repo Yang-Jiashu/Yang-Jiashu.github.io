@@ -1,29 +1,33 @@
-// Animate a decorative copy of the current SVG. The picture, hit areas and links stay in place.
+// The illustration and HTML links work independently of this scroll effect.
 (() => {
-    const map = document.querySelector('.journey-map');
-    const replay = document.querySelector('.journey-replay');
-    if (!map || !replay || !window.IntersectionObserver || !Element.prototype.animate) return;
+    const section = document.querySelector('#research-journey');
+    if (!section || !Element.prototype.animate || !window.ResizeObserver) return;
+    const stage = section.querySelector('.journey-stage');
+    const map = stage.querySelector('.journey-map');
     const picture = map.querySelector('picture');
     const image = picture.querySelector('img');
+    const header = document.querySelector('.site-header');
+    const skip = stage.querySelector('.journey-skip');
+    const hint = stage.querySelector('.journey-scroll-hint');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let played = false;
-    let currentSource;
-    let observer;
-    let activeLayer;
+    const mobile = picture.querySelector('source');
+    const narrow = matchMedia(mobile.media);
+    let current;
 
-    function timeline(svg) {
-        const animations = [];
-        const part = name => svg.querySelector(`[data-part="${name}"]`);
-        const mergeTime = 3960;
+    // These animations stay paused. Their time represents 0–1000 units of scroll progress.
+    function timeline(svg, vertical) {
+        const effects = [];
+        const axis = vertical ? 'y' : 'x';
+        const merge = 928;
 
         function animate(element, frames, delay, duration, easing = 'ease-out') {
-            const animation = element.animate(frames, {delay, duration, easing, fill: 'both'});
-            animation.pause();
-            animations.push(animation);
+            const effect = element.animate(frames, {delay, duration, easing, fill: 'both'});
+            effect.pause();
+            effects.push(effect);
         }
 
-        function light(node, time, duration = 320) {
-            animate(node, {opacity: [0.28, 1]}, time, duration);
+        function light(node, at, duration, initial = 0.46) {
+            animate(node, {opacity: [initial, 1]}, at, duration);
             const mark = node.querySelector('circle');
             if (!mark) return;
             const ring = mark.cloneNode();
@@ -32,21 +36,23 @@
             ring.style.transformOrigin = 'center';
             ring.style.transformBox = 'fill-box';
             node.append(ring);
-            animate(ring, {transform: ['scale(1)', 'scale(3.3)'], opacity: [0.95, 0]}, time, 590);
+            animate(ring, [
+                {transform: 'scale(1)', opacity: 0},
+                {transform: 'scale(1.5)', opacity: 0.9, offset: 0.2},
+                {transform: 'scale(3.3)', opacity: 0}
+            ], at, 102);
         }
 
-        animate(part('question'), {opacity: [0.8, 1]}, 0, 290);
-        light(part('split'), 230);
         svg.querySelectorAll('[data-part="branch"]').forEach((branch, i) => {
             const rail = branch.querySelector('[data-part="rail"]');
             const length = rail.getTotalLength();
-            const start = 380 + i * 210;
-            const duration = mergeTime - start;
-            light(branch.querySelector('[data-part="heading"]'), start - 140);
+            const start = i * 36;
+            const duration = merge - start;
+            light(branch.querySelector('[data-part="heading"]'), start, 72, 0.72);
             rail.setAttribute('stroke-dasharray', length);
             animate(rail, {strokeDashoffset: [length, 0]}, start, duration, 'linear');
 
-            // Two round, short dashes follow the leading edge of the growing line.
+            // A small dot and its halo follow the leading edge in either direction.
             for (const [width, opacity] of [[15, 0.14], [5, 1]]) {
                 const tip = rail.cloneNode();
                 tip.setAttribute('data-part', 'tip');
@@ -57,80 +63,134 @@
                 animate(tip, {opacity: [0, opacity, opacity, 0], offset: [0, 0.02, 0.98, 1]}, start, duration, 'linear');
             }
 
-            // All markers lie on the straight span. Measure from its midpoint so
-            // the two curved approaches take their true share of the travel time.
-            const axis = svg.viewBox.baseVal.width > svg.viewBox.baseVal.height ? 'x' : 'y';
+            // The markers lie on the straight span. Include the curved approaches
+            // in the travel distance for both the horizontal and vertical paths.
             const center = rail.getPointAtLength(length / 2)[axis];
             branch.querySelectorAll('[data-part="station"], [data-part="arrow"]').forEach(node => {
                 const box = (node.querySelector('circle') || node).getBBox();
-                const position = box[axis] + (axis === 'x' ? box.width : box.height) / 2;
+                const position = box[axis] + (vertical ? box.height : box.width) / 2;
                 const arrival = start + duration * (0.5 + (position - center) / length);
-                light(node, arrival - 65, 270);
+                light(node, arrival - 24, 55);
             });
         });
-        light(part('merge'), mergeTime - 80);
-        light(part('answer'), mergeTime + 40, 620);
-        return animations;
+        light(svg.querySelector('[data-part="merge"]'), merge - 30, 52);
+        light(svg.querySelector('[data-part="answer"]'), merge - 5, 77);
+        return progress => {
+            for (const effect of effects) effect.currentTime = progress * 1000;
+        };
+    }
+
+    function followScroll(vertical) {
+        let seek;
+        let pinned, start, distance;
+        let progress = -1;
+        let frame;
+
+        function draw() {
+            frame = null;
+            if (!seek) return;
+            const top = (pinned ? section : map).getBoundingClientRect().top;
+            const value = Math.max(0, Math.min(1, (start - top) / distance));
+            if (value === progress) return;
+            seek(value);
+            if (pinned && (value === 1) !== skip.classList.contains('at-end')) {
+                skip.classList.toggle('at-end', value === 1);
+                skip.querySelector('span').textContent = value === 1 ? 'Back to start' : 'Show all';
+            }
+            progress = value;
+        }
+
+        function schedule() {
+            if (!frame) frame = requestAnimationFrame(draw);
+        }
+
+        function measure() {
+            const top = header.offsetHeight;
+            const room = document.documentElement.clientHeight - top;
+            const height = stage.offsetHeight;
+            pinned = !vertical && height <= room && CSS.supports('position', 'sticky');
+            if (pinned) {
+                // Native sticky positioning keeps the links still without intercepting wheel or touch events.
+                start = Math.round(top + (room - height) / 2);
+                distance = Math.round(Math.max(720, map.offsetWidth * 0.8));
+                section.style.setProperty('--dock', start + 'px');
+                section.style.setProperty('--travel', distance + 'px');
+            } else if (vertical) {
+                // Let the tall illustration pass through the reading area, from split to merge.
+                start = top + room * 0.58 - map.offsetHeight * 0.15;
+                distance = map.offsetHeight * 0.76;
+            } else {
+                // On short displays the whole map must remain scrollable.
+                start = top + room * 0.83 - map.offsetHeight / 2;
+                distance = room * 0.66;
+            }
+            section.classList.toggle('is-pinned', pinned);
+            skip.hidden = !pinned;
+            progress = -1;
+            schedule();
+        }
+
+        skip.onclick = () => {
+            const offset = start - section.getBoundingClientRect().top;
+            const delta = progress === 1 ? Math.floor(-offset) : Math.ceil(distance - offset);
+            window.scrollBy({top: delta, behavior: 'instant'});
+        };
+        hint.hidden = false;
+        const sizes = new ResizeObserver(measure);
+        sizes.observe(stage);
+        sizes.observe(header);
+        window.addEventListener('resize', measure);
+        window.addEventListener('scroll', schedule, {passive: true});
+        window.addEventListener('pageshow', schedule);
+        measure();
+        const layer = document.createElement('div');
+        return {
+            mount(svg) {
+                // Only the original HTML links receive input.
+                svg.querySelectorAll('a').forEach(link => link.remove());
+                layer.className = 'journey-motion';
+                layer.setAttribute('aria-hidden', 'true');
+                layer.attachShadow({mode: 'open'}).append(svg);
+                picture.after(layer);
+                seek = timeline(svg, vertical);
+                schedule();
+            },
+            stop() {
+                sizes.disconnect();
+                window.removeEventListener('resize', measure);
+                window.removeEventListener('scroll', schedule);
+                window.removeEventListener('pageshow', schedule);
+                cancelAnimationFrame(frame);
+                layer.remove();
+                section.classList.remove('is-pinned');
+                section.style.removeProperty('--dock');
+                section.style.removeProperty('--travel');
+                skip.onclick = null;
+                skip.hidden = hint.hidden = true;
+            }
+        };
     }
 
     async function prepare() {
-        const source = reduced.matches ? '' : image.currentSrc;
-        if (source === currentSource) return;
-        currentSource = source;
-        observer?.disconnect();
-        replay.hidden = true;
-        replay.onclick = null;
-        activeLayer?.remove();
-        activeLayer = null;
-        if (!source) return;
+        current?.stop();
+        current = null;
+        if (reduced.matches) return;
 
-        const layer = document.createElement('div');
-        activeLayer = layer;
+        // Reserve the scroll distance before loading the SVG so links to later sections land correctly.
+        const view = followScroll(narrow.matches);
+        current = view;
         try {
-            const response = await fetch(source);
-            if (!response.ok) return;
+            const response = await fetch(narrow.matches ? mobile.srcset : image.src);
+            if (!response.ok) throw new Error('Illustration unavailable');
             const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
-            if (layer !== activeLayer || !doc.querySelector('[data-part="answer"]')) return;
-
-            // Isolate the SVG's styles and IDs. Only the original HTML links receive input.
-            const svg = document.importNode(doc.documentElement, true);
-            svg.querySelectorAll('a').forEach(link => link.remove());
-            layer.className = 'journey-motion';
-            layer.setAttribute('aria-hidden', 'true');
-            layer.attachShadow({mode: 'open'}).append(svg);
-            picture.after(layer);
-            const animations = timeline(svg);
-            layer.hidden = played;
-            const last = animations.at(-1);
-            last.onfinish = () => { if (last.playState === 'finished') layer.hidden = true; };
-
-            function play() {
-                played = true;
-                observer?.disconnect();
-                layer.hidden = false;
-                for (const animation of animations) {
-                    animation.currentTime = 0;
-                    animation.play();
-                }
-            }
-
-            replay.onclick = play;
-            replay.hidden = false;
-            if (!played) {
-                // Recheck the visible fraction after rotation, even within the same layout.
-                observer = new IntersectionObserver(entries => {
-                    const entry = entries.at(-1);
-                    const visible = Math.min(0.65 * entry.boundingClientRect.height, 0.55 * window.innerHeight);
-                    if (!played && layer === activeLayer && entry.intersectionRect.height >= visible) play();
-                }, {threshold: Array.from({length: 14}, (_, i) => i / 20)});
-                observer.observe(map);
-            }
+            if (view !== current) return;
+            view.mount(document.importNode(doc.documentElement, true));
         } catch {
-            layer.remove(); // Keep the complete, linked illustration if motion is unavailable.
+            if (current === view) view.stop(); // Keep the complete, linked illustration.
         }
     }
 
-    image.addEventListener('load', prepare);
+    narrow.addEventListener('change', prepare);
     reduced.addEventListener('change', prepare);
-    if (image.complete) prepare();
+    prepare();
 })();
