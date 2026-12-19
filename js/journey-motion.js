@@ -4,6 +4,7 @@
     if (!section || !Element.prototype.animate || !window.ResizeObserver) return;
     const stage = section.querySelector('.journey-stage');
     const map = stage.querySelector('.journey-map');
+    const details = stage.querySelector('.journey-details');
     const picture = map.querySelector('picture');
     const image = picture.querySelector('img');
     const header = document.querySelector('.site-header');
@@ -19,6 +20,7 @@
         const effects = [];
         const axis = vertical ? 'y' : 'x';
         const merge = 928;
+        const arrivals = [0];
 
         function animate(element, frames, delay, duration, easing = 'ease-out') {
             const effect = element.animate(frames, {delay, duration, easing, fill: 'both'});
@@ -71,18 +73,25 @@
                 const position = box[axis] + (vertical ? box.height : box.width) / 2;
                 const arrival = start + duration * (0.5 + (position - center) / length);
                 light(node, arrival - 24, 55);
+                // Both paths share a column. Show its two papers when the first dot arrives.
+                if (i === 0 && node.dataset.part === 'station') arrivals.push(arrival);
             });
         });
         light(svg.querySelector('[data-part="merge"]'), merge - 30, 52);
         light(svg.querySelector('[data-part="answer"]'), merge - 5, 77);
+        arrivals.push(merge);
         return progress => {
-            for (const effect of effects) effect.currentTime = progress * 1000;
+            const time = progress * 1000;
+            for (const effect of effects) effect.currentTime = time;
+            let step = 0;
+            while (step + 1 < arrivals.length && time >= arrivals[step + 1]) step++;
+            section.dispatchEvent(new CustomEvent('journeystep', {detail: step}));
         };
     }
 
     function followScroll(vertical) {
         let seek;
-        let pinned, start, distance;
+        let pinned, start, distance, readingTop;
         let progress = -1;
         let frame;
 
@@ -90,6 +99,7 @@
             frame = null;
             if (!seek) return;
             const top = (pinned ? section : map).getBoundingClientRect().top;
+            section.classList.toggle('is-reading', !pinned && top < readingTop);
             const value = Math.max(0, Math.min(1, (start - top) / distance));
             if (value === progress) return;
             seek(value);
@@ -108,21 +118,24 @@
             const top = header.offsetHeight;
             const room = document.documentElement.clientHeight - top;
             const height = stage.offsetHeight;
+            const free = room - details.offsetHeight;
+            // On smaller displays, reserve the bottom of the viewport for the papers.
+            readingTop = top + free * 0.78;
             pinned = !vertical && height <= room && CSS.supports('position', 'sticky');
             if (pinned) {
                 // Native sticky positioning keeps the links still without intercepting wheel or touch events.
                 start = Math.round(top + (room - height) / 2);
-                distance = Math.round(Math.max(720, map.offsetWidth * 0.8));
+                distance = Math.round(Math.max(960, map.offsetWidth));
                 section.style.setProperty('--dock', start + 'px');
                 section.style.setProperty('--travel', distance + 'px');
             } else if (vertical) {
                 // Let the tall illustration pass through the reading area, from split to merge.
-                start = top + room * 0.58 - map.offsetHeight * 0.15;
+                start = top + free * 0.5 - map.offsetHeight * 0.15;
                 distance = map.offsetHeight * 0.76;
             } else {
                 // On short displays the whole map must remain scrollable.
-                start = top + room * 0.83 - map.offsetHeight / 2;
-                distance = room * 0.66;
+                start = top + free * 0.83 - map.offsetHeight / 2;
+                distance = Math.max(1, free * 0.66);
             }
             section.classList.toggle('is-pinned', pinned);
             skip.hidden = !pinned;
@@ -135,6 +148,7 @@
             const delta = progress === 1 ? Math.floor(-offset) : Math.ceil(distance - offset);
             window.scrollBy({top: delta, behavior: 'instant'});
         };
+        section.classList.add('is-following');
         hint.hidden = false;
         const sizes = new ResizeObserver(measure);
         sizes.observe(stage);
@@ -162,7 +176,7 @@
                 window.removeEventListener('pageshow', schedule);
                 cancelAnimationFrame(frame);
                 layer.remove();
-                section.classList.remove('is-pinned');
+                section.classList.remove('is-pinned', 'is-reading', 'is-following');
                 section.style.removeProperty('--dock');
                 section.style.removeProperty('--travel');
                 skip.onclick = null;

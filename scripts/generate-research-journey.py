@@ -21,61 +21,62 @@ ROUTES = [
     ]),
 ]
 
-# Each node opens its primary source. The preview can link to additional work.
+# Each node opens its primary source. The section below the diagram also links to related work.
 LOOKING_AGAIN = 'https://arxiv.org/abs/2612.19701v1'
 EYE = 'https://arxiv.org/pdf/2511.15279'
 SURVEY = 'https://yang-jiashu.github.io/document-intelligence-survey/'
 WORKS = {
     'street': (
         '2023 · Starting question', 'Seeing details from afar',
-        'Can a robot read a label across a room without moving closer? This question motivated our work on a camera that can turn and zoom.',
-        ('EyeVLA · p. 2', EYE + '#page=2')),
+        'Can a robot read a label across a room without moving closer? That question led us to build EyeVLA, a system that can aim a camera and zoom in.',
+        ('Look, Zoom, Understand · p. 2', EYE + '#page=2')),
     'objects': (
         'Open-world object detection', 'Localizing unfamiliar objects',
-        'We used detection examples from Rexverse-2M to teach EyeVLA to locate the object named in a request before moving the camera.',
+        'We used Rexverse-2M to teach EyeVLA to find a named object before moving the camera.',
         ('EyeVLA · p. 8', EYE + '#page=8'),
-        ('Looking Again · 3D detection', LOOKING_AGAIN)),
+        ('Looking Again', LOOKING_AGAIN)),
     'text': (
         'Scene text detection', 'Finding text in an image',
-        'Our Beyond OCR survey examines how text detectors locate lines and what information survives when a system reads them.',
+        'Our Beyond OCR survey examines how detectors find lines of text in a scene and what a reader can recover from them.',
         ('Beyond OCR · p. 17', SURVEY + 'paper.pdf#page=17'),
         ('OCR catalog', SURVEY + 'search.html?category=ocr')),
     'space': (
         '3D vision', 'EvaGaussians',
-        'We combined blurry images with event camera data to reconstruct 3D scenes and recover details lost to motion blur.',
+        'We combined blurred images with event camera data to reconstruct 3D scenes and recover fine detail.',
         ('Read paper', 'https://arxiv.org/abs/2405.20224'),
-        ('Looking Again · v1', LOOKING_AGAIN),
+        ('Looking Again', LOOKING_AGAIN),
         ('Tune-Your-Style', 'https://arxiv.org/abs/2602.00618'),
         ('Sparse views', 'https://arxiv.org/abs/2512.10369')),
     'camera': (
         'Active perception', 'EyeVLA',
-        'Given an image and a request, EyeVLA decides how to pan, tilt and zoom a real camera. We trained it with 500 real-world examples.',
+        'EyeVLA uses an image and a request to decide how to pan, tilt and zoom a camera. We trained it on 500 real examples.',
         ('Read paper', 'https://arxiv.org/abs/2511.15279')),
     'document': (
         'Document understanding', 'Beyond OCR',
-        'Our interactive survey follows evidence from page layout and text recognition through retrieval to document question answering.',
-        ('Explore survey', SURVEY),
+        'We traced how systems read a page, retrieve evidence and use it to answer questions about a document.',
+        ('Interactive survey', SURVEY),
+        ('Paper', SURVEY + 'paper.pdf'),
         ('DocThinker', 'https://github.com/Yang-Jiashu/Doc-thinker')),
     'language': (
         'Knowledge modeling', 'Kongzi',
-        'We trained a language model for Chinese history by rewarding answers whose people, places and relationships match historical records.',
+        'We trained Kongzi to answer questions about Chinese history, rewarding answers that match historical records.',
         ('Read paper', 'https://arxiv.org/abs/2504.09488v2'),
         ('Models', 'https://huggingface.co/Kongzi-LLM'),
         ('Wenyuan Pavilion', 'https://wenyuan-ge.github.io/')),
     'reasoning': (
         'Multimodal reasoning', 'AutoThinkRAG',
-        'We adapt retrieval to each question. A vision-language model reads the relevant passages and a language model reasons over the evidence.',
+        'A vision-language model finds evidence on a page. A language model uses it to answer the question.',
         ('Read paper', 'https://arxiv.org/abs/2603.05551'),
         ('DocThinker', 'https://github.com/Yang-Jiashu/Doc-thinker')),
     'agent': (
         'AI agents', 'Table question answering',
-        'At Meituan, I worked on agents that answer spreadsheet questions. Our Beyond OCR survey covers how agents plan and verify table operations.',
+        'At Meituan, I worked on spreadsheet agents. Our survey examines how agents plan and check table operations.',
         ('Beyond OCR · p. 20', SURVEY + 'paper.pdf#page=20'),
         ('LongHorizonOS', 'https://github.com/Yang-Jiashu/LongHorizonOS')),
     'landscape': (
         'Current research', 'Foundation Models',
         'I study how foundation models connect perception, reasoning and action. My current work focuses on world models and vision-language-action architectures.',
-        ('Omni-modal LLMs', 'https://arxiv.org/abs/2611.39519'),
+        ('Omni-modal Compression can be Surprisingly Simple', 'https://arxiv.org/abs/2611.39519'),
         ('EyeVLA', EYE + '#page=3'),
         ('Current role', '#experience')),
 }
@@ -335,25 +336,46 @@ def link(url, text, attrs=''):
     return f'<a href="{escape(url)}"{target}{attrs}>{escape(text)}</a>'
 
 
+# The two routes reach each column together, so both works stay visible for a full step.
+STEPS = [
+    ('street',),
+    *(tuple(item[0] for item in pair) for pair in zip(ROUTES[0][-1], ROUTES[1][-1])),
+    ('landscape',),
+]
+
+
 def homepage_links(desktop, mobile):
-    """The same hit regions as the SVG, scaled to the displayed picture, even without JS."""
-    for key, (topic, title, summary, primary, *other) in WORKS.items():
-        accent = RED if key in ('document', 'language', 'reasoning', 'agent') else GREEN
-        name = escape(f'{topic} — {title} · {primary[0]}')
-        target = link(primary[1], '', f' class="journey-target" aria-label="{name}" aria-describedby="note-{key}"')
-        resources = ''.join(link(url, text) for text, url in (primary, *other))
-        yield f'''                <div class="journey-node" data-work="{key}" style="--wide: {inset(desktop, key)}; --narrow: {inset(mobile, key)}; --accent: {accent}">
-                    {target}
-                    <div class="journey-preview" hidden>
-                        <div class="journey-note">
-                            <button type="button" class="journey-dismiss" aria-label="Close preview">×</button>
-                            <span>{escape(topic)}</span>
-                            <h3>{escape(title)}</h3>
-                            <p id="note-{key}">{escape(summary)}</p>
-                            <div class="journey-resources">{resources}</div>
-                        </div>
-                    </div>
-                </div>'''
+    """Hit regions stay linked to their primary sources even without JavaScript."""
+    for step, keys in enumerate(STEPS):
+        for i, key in enumerate(keys):
+            topic, title, _, primary, *_ = WORKS[key]
+            name = escape(f'{topic} — {title} · {primary[0]}')
+            attrs = f' class="journey-target" aria-label="{name}" aria-describedby="note-{key}" aria-keyshortcuts="ArrowDown"'
+            yield f'''<div class="journey-node" data-work="{key}" data-step="{step}" style="--wide: {inset(desktop, key)}; --narrow: {inset(mobile, key)}; --accent: {RED if i else GREEN}">
+    {link(primary[1], '', attrs)}
+</div>'''
+
+
+def homepage_details():
+    for step, keys in enumerate(STEPS):
+        yield f'<div class="journey-step" data-step="{step}">'
+        for key in keys:
+            topic, title, summary, *sources = WORKS[key]
+            resources = ''.join(link(url, text) for text, url in sources)
+            yield f'''    <article class="journey-work" data-entry="{key}">
+        <header><span>{escape(topic)}</span><h3>{escape(title)}</h3></header>
+        <p id="note-{key}">{escape(summary)}</p>
+        <div class="journey-resources">{resources}</div>
+    </article>'''
+        yield '</div>'
+
+
+def replace_block(html, name, lines):
+    start, end = f'<!-- Generated journey {name} -->', f'<!-- End journey {name} -->'
+    before, rest = html.split(start)
+    _, after = rest.split(end)
+    padding = before.split('\n')[-1]
+    return f'{before}{start}\n' + indent('\n'.join(lines), padding) + f'\n{padding}{end}{after}'
 
 
 if __name__ == '__main__':
@@ -361,9 +383,5 @@ if __name__ == '__main__':
     render('research-journey', *desktop)
     render('research-journey-mobile', *mobile)
     page = IMAGES.parent / 'index.html'
-    start, end = '<!-- Generated journey links -->', '<!-- End journey links -->'
-    html = page.read_text(encoding='utf-8')
-    before, rest = html.split(start)
-    _, after = rest.split(end)
-    links = indent('\n'.join(homepage_links(desktop, mobile)), '    ')
-    page.write_text(f'{before}{start}\n{links}\n                    {end}{after}', encoding='utf-8')
+    html = replace_block(page.read_text(encoding='utf-8'), 'links', homepage_links(desktop, mobile))
+    page.write_text(replace_block(html, 'details', homepage_details()), encoding='utf-8')

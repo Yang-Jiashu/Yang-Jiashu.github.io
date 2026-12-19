@@ -1,117 +1,82 @@
-// The diagram and its links are static. This layer adds previews for hover, focus and touch.
+// The diagram and the papers below it share one selected step.
 (() => {
-    const map = document.querySelector('.journey-map');
-    if (!map) return;
-
-    const header = document.querySelector('.site-header');
-    let active;
-    let firstTap;
-    let hovered;
+    const section = document.querySelector('#research-journey');
+    if (!section) return;
+    const map = section.querySelector('.journey-map');
+    const details = section.querySelector('.journey-details');
+    const steps = [...details.querySelectorAll('.journey-step')];
+    const nodes = [...map.querySelectorAll('.journey-node')];
+    let current;
+    let previewing = false;
+    let scrollStep = 0;
     let hoverTimer;
+    let tapped;
 
-    function placePreview() {
-        if (!active) return;
-        const preview = active.querySelector('.journey-preview');
-        const box = active.getBoundingClientRect();
-        const width = preview.offsetWidth;
-        const center = box.left + box.width / 2;
-        const left = Math.max(12, Math.min(center - width / 2, document.documentElement.clientWidth - width - 12));
-        preview.style.left = (left - box.left) + 'px';
-        preview.style.setProperty('--tip', (center - left) + 'px');
-
-        // Keep the opposite row clear when there is room outside the diagram.
-        preview.style.removeProperty('--space');
-        const above = box.top - header.getBoundingClientRect().bottom;
-        const below = document.documentElement.clientHeight - box.bottom;
-        const height = preview.offsetHeight + 4;
-        const upperRow = box.top + box.height / 2 < map.getBoundingClientRect().top + map.offsetHeight / 2;
-        const useAbove = above >= height && below >= height ? upperRow : above > below;
-        preview.classList.toggle('is-above', useAbove);
-        preview.style.setProperty('--space', Math.max(120, (useAbove ? above : below) - 15) + 'px');
-    }
-
-    function setPreview(node, visible) {
-        node.classList.toggle('is-active', visible);
-        node.querySelector('.journey-preview').hidden = !visible;
-        // Emphasize even an upcoming stop without moving either path.
-        const drawing = map.querySelector('.journey-motion')?.shadowRoot;
-        const group = drawing?.querySelector(`use[href="#${node.dataset.work}"]`)?.parentElement;
-        if (visible) group?.style.setProperty('opacity', '1', 'important');
-        else group?.style.removeProperty('opacity');
-    }
-
-    function closePreview() {
-        clearTimeout(hoverTimer);
-        if (!active) return;
-        setPreview(active, false);
-        active = null;
-    }
-
-    function dismiss() {
-        if (active && active.contains(document.activeElement)) {
-            active.querySelector('.journey-target').focus({ preventScroll: true });
+    function select(index) {
+        const preview = index !== scrollStep;
+        if (index === current && preview === previewing) return;
+        current = index;
+        previewing = preview;
+        for (const step of steps) {
+            step.classList.toggle('is-current', Number(step.dataset.step) === index);
         }
-        closePreview();
+        const drawing = map.querySelector('.journey-motion')?.shadowRoot;
+        for (const node of nodes) {
+            const selected = Number(node.dataset.step) === index;
+            node.classList.toggle('is-current', selected);
+            const group = drawing?.querySelector(`use[href="#${node.dataset.work}"]`)?.parentElement;
+            if (selected && preview) group?.style.setProperty('opacity', '1', 'important');
+            else group?.style.removeProperty('opacity');
+        }
     }
 
-    function showPreview(node) {
+    section.addEventListener('journeystep', event => {
         clearTimeout(hoverTimer);
-        if (active === node) return;
-        closePreview();
-        active = node;
-        setPreview(node, true);
-        placePreview();
-    }
+        tapped = null;
+        scrollStep = event.detail;
+        select(scrollStep);
+    });
 
-    for (const node of map.querySelectorAll('.journey-node')) {
-        node.querySelector('.journey-dismiss').addEventListener('click', dismiss);
-        // Scrolling a node under a stationary cursor shouldn't cover the animation.
+    for (const node of nodes) {
+        const index = Number(node.dataset.step);
+        // Wait briefly so crossing another node on the way to a paper doesn't replace the links.
         node.addEventListener('pointermove', event => {
-            if (event.pointerType !== 'mouse' || hovered === node) return;
-            hovered = node;
-            // Allow diagonal movement from a narrow node to the wider list of papers.
-            if (active && node !== active) {
-                clearTimeout(hoverTimer);
-                hoverTimer = setTimeout(() => showPreview(node), 140);
-            } else {
-                showPreview(node);
-            }
-        });
-        node.addEventListener('pointerleave', event => {
             if (event.pointerType !== 'mouse') return;
-            hovered = null;
-            if (!active) return;
             clearTimeout(hoverTimer);
-            if (!active.querySelector(':focus-visible')) hoverTimer = setTimeout(closePreview, 140);
+            hoverTimer = setTimeout(() => select(index), 180);
         });
-        node.addEventListener('focusin', () => showPreview(node));
-        node.addEventListener('focusout', event => {
-            if (active === node && !node.contains(event.relatedTarget)) closePreview();
+        node.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+        node.addEventListener('focusin', () => select(index));
+        node.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowDown') return;
+            event.preventDefault();
+            details.querySelector(`[data-entry="${node.dataset.work}"] a`)?.focus();
         });
     }
 
-    // Save the state before touch-generated focus. The next tap can follow any link.
+    // Touch previews on the first tap and follows the primary link on the second.
+    let firstTap;
     document.addEventListener('pointerdown', event => {
-        if (active && !active.contains(event.target)) closePreview();
-        const target = event.target.closest('.journey-target');
-        firstTap = event.pointerType !== 'mouse' && !active ? target : null;
+        const node = event.target.closest('.journey-node');
+        firstTap = event.pointerType !== 'mouse' && node !== tapped ? node : null;
+        if (!node || event.pointerType === 'mouse') tapped = null;
     });
     map.addEventListener('click', event => {
-        if (event.target === firstTap && event.detail > 0) {
+        const node = event.target.closest('.journey-node');
+        if (node && node === firstTap && event.detail && section.classList.contains('is-following')) {
             event.preventDefault();
-            showPreview(firstTap.closest('.journey-node'));
+            select(Number(node.dataset.step));
+            tapped = node;
         }
         firstTap = null;
     });
-    document.addEventListener('keydown', event => {
-        if (active && event.key === 'Escape') dismiss();
+    section.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const work = event.target.closest('.journey-work');
+        if (work) map.querySelector(`[data-work="${work.dataset.entry}"] a`).focus();
+        else select(scrollStep);
     });
-    window.addEventListener('resize', placePreview);
-    window.addEventListener('scroll', () => {
-        if (!active) return;
-        if (active.matches(':focus-within')) return placePreview();
-        hovered = null;
-        closePreview();
-    }, {passive: true});
-    document.querySelector('.journey-hint').hidden = false;
+
+    select(0);
+    section.querySelector('.journey-hint').hidden = false;
 })();
