@@ -45,7 +45,7 @@ Hello, I'm <b>Jiashu Yang (杨佳澍)</b>. My research interests focus on <b>ope
 
 I’m sincerely seeking a **PhD position** starting in the fall.
 
-- <b>Qianli Technology (Afari)</b> | Qianlima Talent Program | World models, world action models, and VRA | 2026.06 – 2027.01 or 2027.02 (expected)
+- <b>Qianli Technology (Afari)</b> | Qianlima Talent Program | World action models (WAM) and vision-language-action models (VLA) | 2026.06 – 2027.01 or 2027.02 (expected)
 - <img src="images/mt.png" width="30" vertical-align="middle" /> <b>Meituan</b>, Beijing | Longcat Interaction | 2025.12 - 2026.05
 - <img src="images/sjtuai.png" width="30" vertical-align="middle" /> <b>Shanghai Jiao Tong University</b> | Research Intern | 2025.07 - 2025.09
 - <img src="assets/images/byte.png" width="30" vertical-align="middle" /> <b>ByteDance</b>, Beijing | Applications of Large Language Models | 2025.04 - 2025.07
