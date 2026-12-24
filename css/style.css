@@ -16,7 +16,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: -app
 ::selection { background: #e8d1bd; color: var(--ink); }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--link); text-decoration: none; text-underline-offset: 4px; }
-a:hover, .inline-link:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--lead); outline-offset: 5px; border-radius: 2px; }
 p, h1, h2, h3, figure { margin: 0; }
@@ -34,7 +34,7 @@ strong { font-weight: 600; }
 .site-nav a, .site-nav button { color: #697168; }
 .site-nav a[aria-current], .site-nav a:hover, .site-nav button:hover { color: var(--ink); }
 .site-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--lead); text-underline-offset: 8px; }
-.site-nav button, .social-links button, .inline-link { padding: 0; border: 0; background: none; }
+.site-nav button, .social-links button { padding: 0; border: 0; background: none; }
 .menu-toggle { display: none; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "identity research" "background research"; column-gap: 78px; row-gap: 0; padding: 63px 0 62px; align-items: start; }
 .intro-copy { grid-area: identity; }
@@ -260,17 +260,11 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
 .institution-logo { width: 46px; height: 46px; object-fit: contain; align-self: start; margin-top: 3px; }
 .entry-title > p { color: var(--muted); font-size: 15px; margin-top: 3px; line-height: 1.65; }
 .date { font-family: var(--mono); font-size: 13px; line-height: 1.8; white-space: nowrap; padding-top: 5px; font-variant-numeric: tabular-nums; }
-.current-role { position: relative; padding: 25px 29px 27px; background: #eef0e7; border-top: 2px solid #7c8d73; }
-.role-kicker { display: flex; align-items: center; gap: 7px; text-transform: uppercase; letter-spacing: .11em; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 17px; }
-.role-kicker > span { width: 5px; height: 5px; background: var(--lead); border-radius: 50%; }
-.current-role .entry-title h3 { font-size: 22px; }
-.current-role .entry-title h3 .muted { font-weight: 400; }
-.leadership-description { margin-top: 20px; font-size: 19px; line-height: 1.8; }
-.leadership-highlight { color: var(--lead); font-weight: 650; }
-.role-description { margin-top: 11px; color: #65705f; font-size: 16px; }
-.team-invitation { margin-top: 13px; font-size: 16px; }
-.inline-link { display: inline; color: var(--link); text-decoration: underline; text-decoration-color: #b6c0ac; text-underline-offset: 4px; }
-.previous-roles { display: grid; gap: 29px; margin-top: 33px; }
+.entry-title h3 .muted { font-weight: 400; }
+.phd-note { text-wrap: balance; }
+.phd-note strong { color: var(--lead); white-space: nowrap; }
+.previous-roles { display: grid; gap: 29px; margin-top: 24px; }
+.past-role .date { white-space: normal; text-wrap: balance; }
 .past-role + .past-role { padding-top: 25px; border-top: 1px solid var(--line); }
 .previous-roles .institution-logo { width: 38px; height: 38px; margin-inline: 4px; }
 .previous-roles .entry-title h3 { font-size: 19px; }
@@ -300,7 +294,6 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
 .project h3 a { color: var(--ink); }
 .project h3 a::after { content: "↗"; font-family: sans-serif; font-size: 18px; color: var(--lead); margin-left: 10px; vertical-align: middle; }
 .project p { color: #68715f; font-size: 17px; line-height: 1.85; margin-top: 10px; max-width: 720px; }
-.education-note { color: var(--muted); font-size: 16px; margin-top: 15px; margin-left: 64px; }
 .honors-list { display: grid; gap: 18px; list-style: none; margin: 0; padding: 0; font-size: 16px; }
 .honors-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 21px; }
 .honors-list .date { font-size: 13px; }
@@ -352,8 +345,7 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .entry-heading { grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; }
     .entry-heading .date { grid-column: 2; padding-top: 4px; }
     .institution-logo { width: 42px; height: 42px; grid-row: span 2; }
-    .current-role { padding: 23px; }
-    .education-note, .work-details { margin-left: 58px; }
+    .work-details { margin-left: 58px; }
     .date br { display: none; }
     .social-links { gap: 4px 16px; }
 }
@@ -388,7 +380,7 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .entry-heading { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 0 18px; }
     .entry-heading .date { grid-column: auto; padding-top: 5px; }
     .institution-logo { width: 46px; height: 46px; grid-row: auto; }
-    .education-note, .work-details { margin-left: 64px; }
+    .work-details { margin-left: 64px; }
     .date br { display: block; }
 }
 @media (max-width: 700px) {
@@ -430,17 +422,14 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .content-section { padding: 34px 0; gap: 24px; }
     h2 { font-size: 31px; }
     .section-index { font-size: 12px; }
-    .current-role { padding: 21px 19px; }
+    .phd-note { font-size: 17px; }
     .entry-heading { grid-template-columns: 38px minmax(0, 1fr); gap: 0 14px; }
     .institution-logo { width: 38px; height: 38px; grid-row: span 2; margin-top: 4px; }
     .entry-heading .date { grid-column: 2; padding-top: 5px; font-size: 13px; }
     .date br { display: none; }
     .date span { margin-left: 4px; }
     .entry-title > p { font-size: 14px; }
-    .current-role .entry-title h3 { font-size: 19px; }
-    .leadership-description { margin-top: 17px; font-size: 18px; }
-    .role-description, .team-invitation { font-size: 15px; }
-    .previous-roles { gap: 24px; margin-top: 26px; }
+    .previous-roles { gap: 24px; margin-top: 20px; }
     .past-role + .past-role { padding-top: 24px; }
     .previous-roles .institution-logo { width: 34px; height: 34px; margin-left: 2px; }
     .previous-roles .entry-title h3 { font-size: 18px; }
@@ -457,7 +446,6 @@ h3 { font-size: 20px; line-height: 1.5; font-weight: 600; letter-spacing: -.25px
     .project h3 { font-size: 23px; line-height: 1.25; }
     .project h3 a::after { font-size: 15px; margin-left: 6px; }
     .project p { font-size: 16px; line-height: 1.85; margin-top: 9px; }
-    .education-note { margin-left: 52px; font-size: 15px; }
     .honors-list { font-size: 15px; gap: 17px; }
     .honors-list li { grid-template-columns: 33px minmax(0, 1fr); gap: 15px; }
     .life-notes { gap: 22px; font-size: 15px; }

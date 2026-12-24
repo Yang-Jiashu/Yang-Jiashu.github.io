@@ -78,7 +78,7 @@ WORKS = {
         'I study how world models and vision-language-action models connect perception, reasoning and action. In SOC, we tested which audio and video tokens to keep.',
         ('Omni-modal Compression can be Surprisingly Simple', 'https://arxiv.org/abs/2611.39519'),
         ('EyeVLA', EYE + '#page=3'),
-        ('Current role', '#experience')),
+        ('Experience', '#experience')),
 }
 
 
